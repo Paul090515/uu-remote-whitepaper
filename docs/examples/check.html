@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UU远程 · 出门前自检表</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f8ff;color:#0c2446;font:16px/1.65 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:680px;width:92%;margin:28px auto 48px}a{color:#1353b4;text-underline-offset:4px}h1{font-size:clamp(28px,6vw,40px);margin:22px 0 6px;letter-spacing:-.04em}p{margin:0 0 14px}
+nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav{margin:24px 0 16px}button{cursor:pointer;font:inherit;background:#fff;color:#114696;font-weight:600;border:1px solid #adc8e7;padding:9px 15px;border-radius:8px}button[aria-pressed=true]{background:#035ede;color:white;border-color:#035ede}
+section{background:#fff;padding:8px 22px;border-radius:16px;border:1px solid #d3e1f6}
+label{padding:17px 0;display:grid;grid-template-columns:24px 1fr;gap:12px;cursor:pointer}label+label{border-top:1px solid #e4eaf5}
+input{width:22px;height:22px;margin:3px 0;accent-color:#035ede}small{font-size:14px;color:#516684;display:block;margin-top:3px}label:has(:checked) b{color:#057662}
+aside{background:#0e3066;border-radius:14px;padding:18px 21px;color:white;margin:16px 0}aside strong{display:block;font-size:19px}aside p{margin:6px 0 0;color:#def2ff}aside[data-done=yes]{background:#035b51}footer{margin-bottom:16px}progress{width:100%;accent-color:#20e8e4;height:10px;display:block;margin:10px 0}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #00a6ad;outline-offset:3px}
+@media(max-width:410px){body{font-size:15px}section{padding:4px 14px}button{padding:8px 10px}nav{gap:6px}}
+</style></head><body><main>
+<a id="back" href="../index.html#task-2">← 返回《UU远程使用白皮书》</a>
+<h1>出门前自检表</h1>
+<p>选择场景，完成一项再勾一项。这里只记录你的判断，不读取设备状态，也不会连接电脑。</p>
+<nav aria-label="切换使用场景"><button aria-pressed="true" id="self">连接自己的电脑</button><button id="help" aria-pressed="false">临时协助亲友</button></nav>
+<section id="checks" aria-label="核对项目"></section>
+<aside aria-live="polite"><strong id="count"></strong><progress max="6" value="0" aria-label="已完成项目"></progress><p id="next"></p></aside>
+<footer><button id="save">保存检查结果</button><button id="reset">重置本页</button></footer>
+<small>无需填写设备 ID、密码或验证码。两组进度彼此独立，刷新后清空。结果保存在你选择的本地文本文件中。</small>
+<noscript>请启用浏览器脚本，或直接使用白皮书第 20 篇的文字清单。</noscript>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+if(location.protocol==='file:')$('#back').href='../UU远程使用白皮书.html#task-2';
+const list={
+ self:[
+  ['接通电源，确认网络和休眠安排','让电脑在计划使用的时间保持可达。需要唤醒时先实测一次。'],
+  ['核对账号和设备名称','手机和家中电脑登录同一账号，确认列表中选对了电脑。'],
+  ['在电脑旁试连成功','进入桌面，能找到海报校样.txt，并能正常操作后断开。'],
+  ['换用外部网络试连','手机断开家中 Wi-Fi，使用移动数据再次连接，注意流量和所在地限制。'],
+  ['下载并离线核对文件','从电脑下载到手机。断开远控后，从手机本地打开文件，读到 14:30。'],
+  ['确认断开后系统按预期锁屏','检查被控端自动锁屏。结束桌面连接后在电脑前观察，再确认自己能解锁。']
+ ],
+ help:[
+  ['通过熟悉的联系方式回拨确认','确认请求由机主主动提出，对方在场同意。陌生退款、理赔或转账要求应立即停止。'],
+  ['约定要做的事和结束条件','例如只调整显示字号，先记下原值。涉及其他操作时停下，征求新同意。'],
+  ['由机主收好隐私信息','关闭付款、聊天和密码窗口。机主自己操作身份验证。'],
+  ['选择临时协助方式','只使用本次需要的设备协助信息，不共享账号密码和短信验证码，不转发邀请。'],
+  ['请机主检查结果','检查文字和按钮显示效果，必要时恢复原值。'],
+  ['断开并收回协助权限','机主确认已断开，刷新临时验证码，按需关闭允许他人远程协助。']
+ ]};
+const states={self:list.self.map(()=>false),help:list.help.map(()=>false)};
+let mode='self';
+function update(){
+ const n=states[mode].filter(Boolean).length, i=states[mode].indexOf(false);
+ $('#count').textContent='已核对 '+n+' / '+list[mode].length;
+ $('progress').value=n; $('aside').dataset.done=i<0?'yes':'no';
+ $('#next').textContent=i<0?'本组已逐项确认。下次更换设备或网络，请重新实测。':'下一项　'+list[mode][i][0]+'。';
+}
+function show(value){
+ mode=value;
+ for(const id of Object.keys(list))$('#'+id).setAttribute('aria-pressed',String(id===mode));
+ $('#checks').replaceChildren(...list[mode].map(([a,b],i)=>{
+ const item=document.createElement('label'),tick=document.createElement('input'),body=document.createElement('span');
+ tick.type='checkbox';tick.checked=states[mode][i];tick.onchange=()=>{states[mode][i]=tick.checked;update()};
+ const title=document.createElement('b'),tip=document.createElement('small');title.textContent=a;tip.textContent=b;body.append(title,tip);item.append(tick,body);return item;
+ }));
+ update();
+}
+$('#self').onclick=()=>show('self');$('#help').onclick=()=>show('help');
+$('#reset').onclick=()=>{states[mode].fill(false);show(mode)};
+$('#save').onclick=()=>{
+ const text=['UU远程 · '+$('#'+mode).textContent,$('#count').textContent,...list[mode].map(([a],i)=>(states[mode][i]?'[已核对] ':'[待核对] ')+a),$('#next').textContent].join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',text],{type:'text/plain;charset=utf-8'}));a.download='UU远程-'+$('#'+mode).textContent+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+show('self');
+</script></body></html>

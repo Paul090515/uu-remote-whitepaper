@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UU远程使用白皮书 1.0 · 从手机连上电脑桌面，取回一份文件</title><meta name="description" content="手机远程操作电脑桌面，取回家中的文件。学习 Windows 和 Mac 的设置、临时协助、文件互传、防窥、远程开机和排障，附 3 组练习与自检表。">
+<link rel="icon" type="image/png" href="assets/brand.png"><style>:root{--ink:#172341;--gold:#075ccd;--sep:#d9e1f2;--paper:#fff;--muted:#58667e;--link:#0654b5;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;--serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",serif;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.88 var(--sans);overflow-wrap:anywhere}
+a{color:var(--link);text-underline-offset:4px}a:hover{color:#19327c}button,input,summary{font:inherit}button,summary{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #3255a4;outline-offset:4px}
+header{background:#f3f9ff;color:#13254a;border-bottom:4px solid #d0dcff}
+.wrap{max-width:1110px;margin:0 auto;width:90%}
+.mast,.stamp,.actions,.between{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{font-size:14px;padding:20px 0;border-bottom:1px solid #c6d3ef}.mast a,.actions a{color:inherit;text-decoration:none}.mast a:hover{text-decoration:underline}.stamp{color:var(--gold);font:600 12px/1.4 Arial,sans-serif;letter-spacing:2px}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;padding:43px 0 52px;gap:12px}.hero-brand{display:flex;align-items:center;gap:18px}.product-brand-icon{display:block;width:76px;height:76px;object-fit:contain;flex:none;border-radius:16px}
+.art svg{max-width:406px;width:100%;display:block;margin:auto}.label{color:#254da1;letter-spacing:2px;font-size:13px;font-weight:650}
+header .label{color:var(--gold)}h1{font:bold clamp(60px,8.3vw,106px)/1.06 Arial,sans-serif;letter-spacing:-.055em;margin:12px 0 20px}
+h1 span{display:block;font:700 clamp(28px,3.3vw,40px)/1.35 var(--serif);letter-spacing:.12em;margin-top:10px}
+.subtitle{font-size:19px;color:#1e355d;margin:0}.stats{font-size:14px;color:#526788;margin:4px 0 26px}
+.actions{justify-content:flex-start;gap:10px}.actions a{padding:10px 18px;border:1px solid #becde8;border-radius:6px;font-size:15px;font-weight:600}.actions a:first-child{background:var(--gold);color:#fff;border-color:var(--gold)}.actions a:hover{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.reader{display:grid;grid-template-columns:248px minmax(0,730px);gap:clamp(38px,6vw,96px);align-items:start;padding:48px 0}
+nav{position:sticky;top:18px;max-height:calc(100vh - 42px);overflow:auto;scrollbar-width:thin;font-size:14px;padding:0 13px 18px 2px}
+summary{font-weight:650}nav summary{font-size:18px;list-style:none}nav summary::-webkit-details-marker{display:none}nav summary:after{content:'＋';float:right}nav details[open] summary:after{content:'−'}
+nav input{width:100%;padding:9px 11px;border:1px solid #cfcdc5;background:#fff;border-radius:6px;margin:14px 0 10px;line-height:1.4}
+nav a{display:flex;text-decoration:none;line-height:1.5;padding:6px 5px;gap:9px;color:#484a43;border-radius:4px}nav b{font-size:12px;letter-spacing:2px;color:var(--link);display:block;margin:14px 0 3px 5px}
+nav a[aria-current],nav a:hover{background:#eaf0ff;color:#1b469f}nav a span{color:#506ca0;font:13px/1.75 ui-monospace,monospace}nav [hidden]{display:none}
+main{min-width:0}main>section,article{scroll-margin-top:28px;border-bottom:1px solid var(--sep);padding:56px 0 50px}main>section:first-child{padding-top:0}
+h2{font:700 clamp(25px,3.2vw,35px)/1.42 var(--serif);letter-spacing:.01em;margin:5px 0 24px}h3{font-size:1.18em;line-height:1.52;margin:1.55em 0 .6em}
+.kicker{letter-spacing:2px;font:600 13px/1.6 var(--sans);color:var(--link)}p{margin:0 0 1em}
+figure{margin:25px 0}figure svg{display:block;width:100%;height:auto}.smallfig{display:none}
+.prompt{background:#182c58;border-radius:11px;color:#fff;margin:26px 0;padding:14px 22px 22px}.prompt .between{border-bottom:1px solid #ffffff25;padding-bottom:10px;font-size:13px;color:#c7dcff;font-weight:600;letter-spacing:.08em}
+button{padding:4px 12px;color:inherit;border:1px solid #85a9e2;border-radius:5px;background:none}button:hover{background:#ffffff12}
+pre{margin:14px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.9 var(--sans)}pre code{font:inherit}
+.refs{font-size:14px;color:var(--muted);margin-top:24px}.refs h3{font-size:14px;margin:0 0 4px}.refs ul{list-style:none;padding:0;margin:0;display:flex;gap:4px 20px;flex-wrap:wrap}
+.back{font-size:14px;display:block;text-align:right;margin-top:17px;text-decoration:none}.answer{background:#edf3ff;border-left:3px solid #3054a5;padding:12px 18px;margin-bottom:25px}.answer p{margin:10px 0}
+.raw{font-size:14px}.raw pre{font-size:14px;padding:14px;background:#f0f5ff}.downloads a{display:block;padding:10px 0;border-bottom:1px solid var(--sep)}footer{font-size:14px;color:var(--muted);margin:22px 0 48px}#progress{position:fixed;top:0;left:0;height:3px;background:#2855b6;z-index:3;width:0}
+@media(max-width:870px){.reader{display:block;padding:0 0 35px}nav{background:var(--paper);z-index:2;top:0;max-height:74vh;padding:12px 0;border-bottom:1px solid var(--sep);margin-bottom:33px}nav summary{font-size:16px}nav a{font-size:15px;padding:9px 5px}main>section,article{scroll-margin-top:70px}h1{font-size:clamp(52px,9vw,76px)}.hero{grid-template-columns:1.5fr 1fr}.art svg{width:105%}.actions a{padding:9px 12px}}
+@media(max-width:620px){body{font-size:16px}.mast{font-size:13px;padding:14px 0}.stamp{font-size:10px;letter-spacing:1px}.hero{display:block;position:relative;padding:36px 0}.hero-brand{gap:12px;align-items:center}.product-brand-icon{width:64px;height:64px;border-radius:14px}header .hero-brand h1{font-size:clamp(39px,11.4vw,64px);line-height:1.05;margin:8px 0 18px}header .hero-brand h1 span{font-size:clamp(21px,5.8vw,29px);letter-spacing:.045em}.art{position:absolute;right:-2%;top:55px;width:29%;pointer-events:none}.art svg{width:100%}.subtitle{font-size:16px}.stats{font-size:13px;margin-bottom:18px}.actions{gap:7px}.actions a{font-size:14px;line-height:1.7;padding:9px 12px}h1{font-size:clamp(42px,13vw,68px);margin:14px 0 18px}h1 span{font-size:clamp(23px,6.3vw,29px);letter-spacing:.07em}.prompt{padding:12px 16px 17px}.prompt pre{font-size:15px}main>section,article{padding:38px 0}figure svg{display:none}.smallfig{display:block;padding:12px 15px;background:#eef4ff;border-radius:8px;font-size:15px}.smallfig b{color:var(--link)}.smallfig div{display:flex;justify-content:space-between;gap:10px;padding-top:7px;margin-top:7px;border-top:1px solid #d8e2f6}.smallfig strong{text-align:right}}
+@media(max-width:370px){.hero-brand{gap:9px}.product-brand-icon{width:49px;height:49px;border-radius:11px}header .hero-brand h1{font-size:11vw}header .hero-brand h1 span{font-size:5.8vw}.art{width:24%;top:56px;right:0}}
+@media print{header,nav,#progress,.back,button,.downloads{display:none}.reader{display:block}article{break-before:page}.prompt{background:white;color:black;border:1px solid}.prompt .between{color:#333}}
+nav a span{flex:none;white-space:nowrap}.sample{padding:16px 20px;background:#eef3ff;border-radius:7px}.sample li{margin:.7em 0}
+
+.jump{display:inline-block;margin-left:1em}
+.product-brand-icon{background:#f9faf6}
+.sample{overflow:auto}.sample table{border-collapse:collapse;width:100%;font-size:.92em}
+.sample td,.sample th{padding:6px 2px;border-bottom:1px solid #cedbd8}
+@media(max-width:620px){.jump{margin:0 0 0 .6em}.sample{padding:12px}.sample td,.sample th{font-size:13px}.hero-brand h1 span{white-space:nowrap}}
+
+
+header{background:linear-gradient(108deg,#fff 15%,#f5faff 65%,#ecf7ff);border-bottom-width:1px}
+.hero-brand h1{font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif;font-size:clamp(62px,6.6vw,84px);letter-spacing:-.035em;line-height:1.12;margin:16px 0}
+.hero-brand h1 span{font-family:var(--serif);letter-spacing:.12em;font-size:clamp(31px,3vw,40px);margin-top:5px}
+.hero-brand .product-brand-icon{width:99px;height:99px;object-fit:contain;background:transparent;margin-left:-9px}
+.hero{grid-template-columns:1.26fr 1fr;padding:42px 0 49px;gap:18px}
+.hero .art svg{width:100%;max-width:453px;overflow:visible}.actions a{padding:10px 14px}
+.actions a:first-child:hover{color:white}.label,.jump,.raw a{font-weight:650}
+.hero .stats{margin-top:8px}.subtitle{font-size:20px}nav a{color:#334465}main>section:first-child li{margin-bottom:.4em}
+.refs a,.downloads a{overflow-wrap:anywhere}.prompt{background:#0c2a55}.sample{background:#f1f7ff}.raw pre{border-radius:8px}
+@media(max-width:870px){.hero{grid-template-columns:1.5fr 1fr}.hero-brand h1{font-size:clamp(46px,6.5vw,58px)}.hero-brand .product-brand-icon{width:73px;height:73px}.actions a{padding:8px 12px}.subtitle{font-size:17px}}
+@media(max-width:620px){.hero{display:flex;flex-direction:column;padding:25px 0 30px;align-items:stretch;gap:0}.hero-brand{gap:9px}.hero .art{position:static;width:100%;margin:15px 0 0}.hero .art svg{max-width:265px}.hero-brand .product-brand-icon{width:74px;height:74px;margin-left:-7px}.hero-brand h1 span{font-size:25px;letter-spacing:.08em}header .hero-brand h1{font-size:clamp(46px,11.5vw,65px);margin:12px 0 14px}.hero .stats{font-size:13px;margin-bottom:14px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.actions a{text-align:center;padding:7px 4px}.mast{padding:15px 0}.subtitle{font-size:16px}.stamp{letter-spacing:.5px}.jump{display:inline-block;margin-left:10px}}
+@media(max-width:365px){.stamp{display:none}.stats{letter-spacing:-.2px}.hero-brand .product-brand-icon{width:63px;height:63px}.hero .art svg{max-width:220px}header .hero-brand h1{font-size:43px}}</style></head>
+<body><div id="progress" aria-hidden="true"></div>
+<header id="top"><div class="wrap"><div class="mast"><a href="https://paul090515.github.io/">← 返回系列书架</a><div class="stamp">FIELD GUIDE　 /　VOL. 1.0</div></div>
+<div class="hero"><div><div class="label">远程桌面实用手册　 /　 白皮书</div><div class="hero-brand"><img class="product-brand-icon" src="data:image/png;base64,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" alt="" width="76" height="76" decoding="async"><h1>UU远程<span>使用白皮书</span></h1></div>
+<p class="subtitle">从手机连上电脑桌面，取回一份文件</p><p class="stats">20 篇图文教程 · 23 张实操卡 · 3 组练习</p>
+<div class="actions"><a href="#start">开始阅读 ↓</a><a href="UU远程使用白皮书.pdf" download>下载 PDF</a><a href="#task-1">配套练习</a><a href="examples/check.html">出门前自检</a></div></div>
+<div class="art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 478 348" role="img" aria-label="电脑和手机上打开了同一张蓝色山水海报，校样上的时间都是 14:30。">
+ <defs>
+ <linearGradient id="backdrop" x1="0" y1="0" x2="1" y2=".85"><stop stop-color="#d7faff"/><stop offset="1" stop-color="#d5e3ff"/></linearGradient>
+ <linearGradient id="desktop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0c85ee"/><stop offset="1" stop-color="#0738b2"/></linearGradient>
+ <linearGradient id="frame" x1="0" x2=".98" y1="0" y2=".5"><stop stop-color="#effaff"/><stop offset=".72" stop-color="#c4deff"/><stop offset="1" stop-color="#91b6ee"/></linearGradient>
+ <clipPath id="screen"><rect x="50" y="66" width="306" height="167" rx="6"/></clipPath></defs>
+ <path d="M47 118Q44 44 183 25C263 12 373 19 419 79S459 206 427 266Q404 327 278 322L126 313C70 303 24 285 23 215Z" fill="url(#backdrop)"/>
+ <path d="M98 300Q160 343 359 327Q468 325 451 199M245 29C296 1 405 7 421 74" fill="none" stroke="#4fa6eb" stroke-dasharray="2 8" stroke-width="2.2" stroke-linecap="round"/>
+ <ellipse cx="238" cy="300" rx="202" ry="14" fill="#10387b" opacity=".1"/>
+ <g stroke="#133b72" stroke-width="2.4" stroke-linejoin="round">
+ <path d="M171 244V268Q167 288 130 290V297H270V290Q235 287 233 268V244Z" fill="url(#frame)"/>
+ <path d="M171 252H233V270H171Z" fill="#567ac1" stroke="none"/><path d="M130 290H270"/>
+ <rect x="39" y="55" width="328" height="205" rx="15" fill="url(#frame)"/>
+ <rect x="46" y="62" width="314" height="175" rx="7" fill="#0a2d69"/>
+ </g><g clip-path="url(#screen)"><path fill="url(#desktop)" d="M46 61H360V239H46Z"/>
+ <path d="M50 161Q105 218 202 158L360 92V239H50Z" fill="#00b8f8"/>
+ <path d="M50 220Q206 143 276 192L361 160V240H50Z" fill="#005ddb"/>
+ <path d="M102 232Q261 197 355 131V238H55Z" fill="#003bae"/>
+ <rect x="50" y="66" width="306" height="12" fill="#d5f1ff" opacity=".95"/>
+ <g fill="#18427d"><circle cx="58" cy="72" r="2"/><path d="M65 71h24v2H65ZM333 71h14v2h-14z"/></g>
+ <g fill="#a4f3ff"><path d="M63 96h10l4 3h11v15H63Z"/><path d="M63 129h10l4 3h11v15H63Z"/></g>
+ <rect x="124" y="86" width="156" height="136" rx="6" fill="#fff"/>
+ <g><circle cx="132" cy="93" r="2.2" fill="#ff9363"/><circle cx="139" cy="93" r="2.2" fill="#ffc968"/><circle cx="146" cy="93" r="2.2" fill="#30b59a"/></g>
+ <path stroke="#c6deed" d="M124 100h156"/><rect x="129" y="104" width="146" height="114" fill="#dcebf8" rx="3"/>
+ <g transform="translate(159 106) scale(0.61)">
+ <rect x="3" y="5" width="140" height="176" rx="5" fill="#032155" opacity=".18"/>
+ <rect width="140" height="176" rx="4" fill="#fffcf2"/>
+ <g transform="translate(9 9)">
+ <path d="M0 0H122V115H0Z" fill="#99e7f5"/>
+ <circle cx="82" cy="36" r="19" fill="#ffaf42"/>
+ <path fill="#3677ed" d="M0 83Q34 69 52 45Q76 74 122 81V115H0Z"/>
+ <path fill="#0e4bba" d="M0 54Q23 71 58 72T122 54V115H0Z"/>
+ <path fill="#062855" d="M0 77Q39 106 80 83L122 66V115H0Z"/>
+ <path d="M0 112Q37 107 56 94T100 76Q89 87 69 100L42 115H0" fill="#1fd6de"/>
+ <g fill="none" stroke="#fffef0" stroke-width="1.5" stroke-linecap="round"><path d="M15 24q5 0 6 4q1-4 6-4m4-8q4 0 5 3q1-3 5-3"/></g></g>
+ <text x="10" y="149" font-family="Arial" font-size="22" font-weight="700" letter-spacing=".3" fill="#0b2e6a">14:30</text>
+ <path d="M11 159h47m10 0h15m11-14h35" stroke="#184176" stroke-width="3"/>
+ <circle cx="121" cy="159" r="4" fill="#fa8c29"/></g>
+ <path d="M249 178l5 26 6-8 7 11 6-4-7-11 10-2Z" stroke="#0b3374" stroke-width="1.8" fill="#fff"/>
+ </g><circle cx="203" cy="248" r="3" fill="#5e82b9"/>
+ <g transform="translate(323 124) rotate(8 55 91)"><rect x="2" y="3" width="106" height="188" rx="18" fill="#667fbc" stroke="#173a75" stroke-width="2"/>
+ <rect x="0" width="105" height="187" fill="#0d2659" stroke="#0a2758" stroke-width="2" rx="18"/>
+ <rect x="5" y="5" width="95" height="177" rx="14" fill="#d8eeff"/>
+ <rect x="36" y="9" width="32" height="7" rx="4" fill="#081e4f"/><circle cx="62" cy="12.5" r="1.7" fill="#2f5891"/>
+ <path stroke="#0f5bbf" stroke-width="2" d="M12 27h30m-30 4h17"/>
+ <g transform="translate(12 40) scale(0.58)">
+ <rect x="3" y="5" width="140" height="176" rx="5" fill="#032155" opacity=".18"/>
+ <rect width="140" height="176" rx="4" fill="#fffcf2"/>
+ <g transform="translate(9 9)">
+ <path d="M0 0H122V115H0Z" fill="#99e7f5"/>
+ <circle cx="82" cy="36" r="19" fill="#ffaf42"/>
+ <path fill="#3677ed" d="M0 83Q34 69 52 45Q76 74 122 81V115H0Z"/>
+ <path fill="#0e4bba" d="M0 54Q23 71 58 72T122 54V115H0Z"/>
+ <path fill="#062855" d="M0 77Q39 106 80 83L122 66V115H0Z"/>
+ <path d="M0 112Q37 107 56 94T100 76Q89 87 69 100L42 115H0" fill="#1fd6de"/>
+ <g fill="none" stroke="#fffef0" stroke-width="1.5" stroke-linecap="round"><path d="M15 24q5 0 6 4q1-4 6-4m4-8q4 0 5 3q1-3 5-3"/></g></g>
+ <text x="10" y="149" font-family="Arial" font-size="22" font-weight="700" letter-spacing=".3" fill="#0b2e6a">14:30</text>
+ <path d="M11 159h47m10 0h15m11-14h35" stroke="#184176" stroke-width="3"/>
+ <circle cx="121" cy="159" r="4" fill="#fa8c29"/></g>
+ <circle cx="52" cy="157" r="10" fill="#037e6e"/><path d="m47 157 4 4 6-8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <path stroke="#12345c" stroke-width="2.5" d="M36 175h33" stroke-linecap="round"/></g>
+ <path d="M278 112 C318 83 378 79 410 124" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>
+ <path d="M278 112 Q354 57 410 124" stroke="#075acf" stroke-width="3.4" fill="none" stroke-dasharray="4 7" stroke-linecap="round"/>
+ <path d="m395 120 18 8-2-19" fill="none" stroke="#075acf" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+ <g transform="translate(293 18)"><rect x="2" y="4" width="95" height="36" rx="18" fill="#608bda" opacity=".3"/><rect width="95" height="36" rx="18" fill="white" stroke="#17437b" stroke-width="1.8"/>
+ <circle cx="19" cy="18" r="6" fill="#0dae87"/><text x="33" y="24" fill="#0a346c" font-weight="bold" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="16">已连接</text></g>
+ <path fill="#ffb13e" d="M45 12Q47 32 66 34Q46 36 45 56Q43 36 23 34Q43 32 45 12M458 219Q459 234 473 235Q459 237 458 251Q456 237 441 235Q456 233 458 219"/>
+ <circle cx="86" cy="26" r="5" fill="#1481f4"/><circle cx="24" cy="248" r="6" fill="#13c6cf"/></svg></div></div></div></header>
+<div class="wrap reader"><nav aria-label="全书目录"><details open><summary>全书目录</summary><input type="search" class="search" placeholder="搜索标题或正文" aria-label="搜索标题或正文"><a href="#start">如何使用这本书</a><div class="group"><b>准备与首次连接</b><a href="#ch-01"><span>01</span>选择两端和下载客户端</a><a href="#ch-02"><span>02</span>登录并核对设备</a><a href="#ch-03"><span>03</span>准备 Windows 被控端</a><a href="#ch-04"><span>04</span>为 Mac 开启被控权限</a><a href="#ch-05"><span>05</span>手机连接查看测试文件</a><a href="#ch-06"><span>06</span>电脑连接与结束会话</a></div><div class="group"><b>远程操作与文件互传</b><a href="#ch-07"><span>07</span>手机触控与鼠标操作</a><a href="#ch-08"><span>08</span>键盘输入与剪贴板</a><a href="#ch-09"><span>09</span>电脑之间传送文件</a><a href="#ch-10"><span>10</span>手机与电脑互传</a><a href="#ch-11"><span>11</span>多屏切换与分辨率</a><a href="#ch-12"><span>12</span>画质与卡顿调节</a></div><div class="group"><b>协助、隐私与扩展功能</b><a href="#ch-13"><span>13</span>安全远程协助亲友</a><a href="#ch-14"><span>14</span>开启隐私屏并确认恢复</a><a href="#ch-15"><span>15</span>出门前测试远程开机</a><a href="#ch-16"><span>16</span>检查游戏按键方案</a><a href="#ch-17"><span>17</span>把平板当作无线副屏</a></div><div class="group"><b>排障与安全收尾</b><a href="#ch-18"><span>18</span>按连接状态逐步排障</a><a href="#ch-19"><span>19</span>记录问题并反馈官方</a><a href="#ch-20"><span>20</span>断开连接，再检查一次锁屏</a></div><div class="group"><b>配套练习</b><a href="#task-1"><span>01</span>取回校样，辨认正确版本</a><a href="#task-2"><span>02</span>找出出门前漏掉的三项检查</a><a href="#task-3"><span>03</span>三种协助请求，该接哪一种</a></div><a href="#files">下载与版本说明</a><p hidden id="empty">没有匹配章节，换个词试试。</p></details></nav>
+<main><section id="start"><div class="kicker">导读　/　使用方法</div><h2>出门后，才发现校样落在家里</h2><p>你到了展厅，才发现海报的最终校样还在家里。手机里有张旧截图，上面是 14:00。排版师在等你确认开场时间。怎样拿到电脑里那份文件，亲眼看清时间，再把远程桌面安全地关掉？</p>
+<p>第一次练习时，请坐在自己的电脑旁。用纯文本编辑器新建 <strong>海报校样.txt</strong>，写入「展览时间 14:30」并保存到桌面。也可以在练习 01 直接下载样本。把与练习无关的窗口关好，再拿起手机。</p>
+<h2>选一条适合你的路线</h2>
+<ul>
+<li><strong>第一次连接</strong>　先读 01、02，按电脑系统选 03 或 04。手机从 05 开始，另一台电脑从 06 开始。</li>
+<li><strong>只想取回文件</strong>　同账号的两台电脑看 09，手机从电脑下载看 10。文件到手后，按 20 检查连接是否结束。</li>
+<li><strong>有人请你帮忙</strong>　直接读 13，先核实对方、确认协助范围，再约定怎样结束。陌生人以退款、理赔或账户异常为由要求远控，立即停止。</li>
+<li><strong>画面或连接有问题</strong>　多屏和清晰度先看 11、12，离线、黑屏和掉线看 18、19。</li>
+</ul>
+<h2>怎样算练会了</h2>
+<p>让手机断开家里的 Wi-Fi，改用移动数据重试一次，留意流量费用。断开远程连接后，仍能从手机本地打开校样并读出 14:30，才算把文件取了回来。只看见远端桌面上的文字，说明还差下载这一步。</p>
+<a href="#ch-01">进入第 01 篇 →</a> <a class="jump" href="#task-1">领取练习材料 ↓</a></section>
+<article class="chapter" id="ch-01"><div class="kicker">准备与首次连接　/　第 01 篇</div><h2>选择两端和下载客户端</h2><p>你想拿手机看家中电脑上的海报校样。手机负责发出指令，电脑负责打开文件。即使只想拿回一份文件，也要事先在家中电脑上装好 UU 远程。如果已经出门，而电脑上从未安装或登录，需要请可信任的现场人员协助，或等回家后再设置。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 676 170" aria-label="先给两端贴好标签。分清角色，确认谁来控制。选系统，核对主控与被控。官网下载，只用官方入口" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif"><rect width="676" height="170" fill="#edf6ff" rx="12"/><text x="17" y="31" font-weight="600" font-size="16" fill="#3c63a7">图 01</text><text x="83" y="32" font-size="19" font-weight="bold" fill="#182e54">先给两端贴好标签</text><g transform="translate(17 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">1</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">分清角色</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">确认谁来控制</text></g><g transform="translate(239 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">2</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">选系统</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">核对主控与被控</text></g><g transform="translate(461 49)"><rect width="198" height="104" rx="10" fill="#0758bc" stroke="#0758bc"/>
+  <circle cx="24" cy="28" r="12" fill="#81f3ed"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">3</text>
+  <text x="45" y="34" font-size="16" fill="#dfecff">官网下载</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#f9fbff">只用官方入口</text></g><path fill="none" d="M221 100h12m-5-5 5 5-5 5M443 100h12m-5-5 5 5-5 5" stroke="#627fba" stroke-width="2.5"/></svg><div class="smallfig"><b>图 01　先给两端贴好标签</b><div><span>分清角色</span><strong>确认谁来控制</strong></div><div><span>选系统</span><strong>核对主控与被控</strong></div><div><span>官网下载</span><strong>只用官方入口</strong></div></div></figure>
+
+
+
+<h3>先区分两端</h3>
+<p>主控端是你手里发起连接的设备。被控端是家里的电脑。UU 远程帮助中心分别提供手机控制电脑和电脑控制电脑的步骤。先确认被控电脑是哪种系统，再选择主控设备。手机可在路上发起，电脑端适合需要键鼠和较大显示区域的场景。Mac 被控另有系统权限要求，后面单独检查。</p>
+<h3>只从官网下载</h3>
+<p>在浏览器打开 UU 远程官网，进入「下载」。按实际设备选择 Windows、macOS、Android 或 iOS 的入口。电脑上不要用搜索广告或网盘里名字相似的安装包。安装时核对应用名称和系统提示。如果当前系统没有对应版本，就先用帮助中心列出的受支持设备，不安装来路不明的替代包。</p>
+<p>把两端分别标记为「主控」和「家中被控」，记下家里电脑旁的设备名称，之后可和列表比对。下方是准备清单，不包含账号、密码或连接码。</p>
+<div class="prompt"><div class="between"><span>实操卡　/　可复制</span><button type="button" class="copy" aria-live="polite">复制内容</button></div><pre><code>主控设备 手机 / 电脑
+主控系统 Android / iOS / Windows / macOS
+被控电脑 Windows / macOS
+被控端名称与机旁标记一致</code></pre></div>
+
+
+
+<h3>安装后做个小检查</h3>
+<p>打开两端的 UU 远程，确认能看到登录界面或本人已登录的设备页。若下载包无法安装，先从 Mac 的「关于本机」或 Windows 的「设置 → 系统 → 关于」查看系统版本，再对照下载页。准备好后进入第 02 篇。</p>
+<div class="refs"><h3>官方参考</h3><ul>
+<li><a href="https://uuyc.163.com/download/">网易 UU 远程官方下载</a></li>
+<li><a href="https://uuyc.163.com/docs/">UU 远程帮助中心</a></li>
+</ul>
+</div><a class="back" href="#start">回到导读 ↑</a></article>
+<article class="chapter" id="ch-02"><div class="kicker">准备与首次连接　/　第 02 篇</div><h2>登录并核对设备</h2><p>家里的笔记本和书房的台式机可能都叫「我的电脑」。出门前先在两台设备旁把名字对上。以下步骤适用于自己的设备。临时协助亲友请直接看第 13 篇，双方各自保管账号。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 676 170" aria-label="确认列表中的家用电脑。同一账号，本人账号两端登录。看设备，核对名称与系统。先停住，不认得就不连接" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif"><rect width="676" height="170" fill="#edf6ff" rx="12"/><text x="17" y="31" font-weight="600" font-size="16" fill="#3c63a7">图 02</text><text x="83" y="32" font-size="19" font-weight="bold" fill="#182e54">确认列表中的家用电脑</text><g transform="translate(17 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">1</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">同一账号</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">本人账号两端登录</text></g><g transform="translate(239 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">2</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">看设备</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">核对名称与系统</text></g><g transform="translate(461 49)"><rect width="198" height="104" rx="10" fill="#0758bc" stroke="#0758bc"/>
+  <circle cx="24" cy="28" r="12" fill="#81f3ed"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">3</text>
+  <text x="45" y="34" font-size="16" fill="#dfecff">先停住</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#f9fbff">不认得就不连接</text></g><path fill="none" d="M221 100h12m-5-5 5 5-5 5M443 100h12m-5-5 5 5-5 5" stroke="#627fba" stroke-width="2.5"/></svg><div class="smallfig"><b>图 02　确认列表中的家用电脑</b><div><span>同一账号</span><strong>本人账号两端登录</strong></div><div><span>看设备</span><strong>核对名称与系统</strong></div><div><span>先停住</span><strong>不认得就不连接</strong></div></div></figure>
+
+
+
+<h3>两端分别登录</h3>
+<p>先在家中电脑上打开 UU 远程并登录自己的账号，再在手机或另一台电脑上登录同一账号。分别查看两端的账号信息，核对是否一致。请在官方客户端内完成验证，勿把密码、扫码授权页面或短信验证码交给他人。</p>
+<h3>核对家中设备</h3>
+<p>等待被控电脑显示已登录并处于可连接状态，然后回到主控端的设备列表。对照列表里的设备名称与电脑旁的实体标记，并检查系统类型。只有名称和系统都吻合的电脑才继续。若列表为空，先检查家中电脑联网、UU 远程是否仍在运行、两边是否登录同一账号。如果家中无人，先别让唯一能连上的设备退出账号。</p>
+<p>手机和平板等同账号设备可能同时出现在列表中，不能只按「第一台」判断。列表名称不确定就暂停，请家中使用者通过可信渠道确认实体设备。</p>
+<div class="prompt"><div class="between"><span>实操卡　/　可复制</span><button type="button" class="copy" aria-live="polite">复制内容</button></div><pre><code>主控账号为本人账号
+被控端仍显示在线
+列表名称与实体标签相同
+系统类型与目标电脑一致</code></pre></div>
+
+
+
+<h3>出境前再核对一项</h3>
+<p>按网易帮助中心的说明，只要有一端在中国大陆以外，就属于全球远控，需要 SVIP 权益。在家用移动数据连通，只能验证当时的网络条件。若两端都在中国大陆却出现同样提示，请记录网络和代理情况，按第 19 篇向官方反馈。</p>
+<div class="refs"><h3>官方参考</h3><ul>
+<li><a href="https://uuyc.163.com/docs/control-pc-from-pc.html">电脑远程控制电脑</a></li>
+<li><a href="https://uuyc.163.com/docs/global-access-membership.html">全球远控的适用范围</a></li>
+</ul>
+</div><a class="back" href="#start">回到导读 ↑</a></article>
+<article class="chapter" id="ch-03"><div class="kicker">准备与首次连接　/　第 03 篇</div><h2>准备 Windows 被控端</h2><p>出门前刚刚连通过，过了半小时却显示离线。最值得先查的是这半小时内，家中的电脑发生了什么。屏幕熄灭时电脑可以继续工作，进入睡眠后则可能无法连接。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 676 170" aria-label="比较两次连接结果。先上线，确认设备在线。看电源，区分睡眠与关机。家中测试，闲置后再试连" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif"><rect width="676" height="170" fill="#edf6ff" rx="12"/><text x="17" y="31" font-weight="600" font-size="16" fill="#3c63a7">图 03</text><text x="83" y="32" font-size="19" font-weight="bold" fill="#182e54">比较两次连接结果</text><g transform="translate(17 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">1</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">先上线</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">确认设备在线</text></g><g transform="translate(239 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">2</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">看电源</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">区分睡眠与关机</text></g><g transform="translate(461 49)"><rect width="198" height="104" rx="10" fill="#0758bc" stroke="#0758bc"/>
+  <circle cx="24" cy="28" r="12" fill="#81f3ed"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">3</text>
+  <text x="45" y="34" font-size="16" fill="#dfecff">家中测试</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#f9fbff">闲置后再试连</text></g><path fill="none" d="M221 100h12m-5-5 5 5-5 5M443 100h12m-5-5 5 5-5 5" stroke="#627fba" stroke-width="2.5"/></svg><div class="smallfig"><b>图 03　比较两次连接结果</b><div><span>先上线</span><strong>确认设备在线</strong></div><div><span>看电源</span><strong>区分睡眠与关机</strong></div><div><span>家中测试</span><strong>闲置后再试连</strong></div></div></figure>
+
+
+
+<h3>先确认日常在线条件</h3>
+<p>在 Windows 电脑上打开 UU 远程，核对账号与设备名称，再到手机的设备列表查看在线状态。如果希望重启后仍能连接，检查 UU 远程的「开机自动启动」和 Windows 启动应用设置。先保存所有工作，等方便重启、自己在场时再测试，记录重启后是否需要现场登录。</p>
+<h3>试一次无人操作后的连接</h3>
+<p>在 Windows 设置里搜索「睡眠」，分别记下接通电源后关闭屏幕、让设备进入睡眠的等待时间。笔记本还需查看合上盖子时的动作。如果两项时间不同，在屏幕刚熄灭时用手机按第 05 篇试连，结束连接后再等到平常可能进入睡眠的时间重试。</p>
+<p>若第一次成功、第二次离线，就检查睡眠和供电状态。无须为这次测试永久关闭睡眠。需要从关机状态远程开机的读者，请按第 15 篇核实硬件和局域网条件。</p>
+<div class="prompt"><div class="between"><span>实操卡　/　可复制</span><button type="button" class="copy" aria-live="polite">复制内容</button></div><pre><code>接通电源后，屏幕将在 ____ 分钟后关闭
+设备将在 ____ 分钟后睡眠
+熄屏后试连结果 ____
+长时间闲置后试连结果 ____</code></pre></div>
+
+
+
+<div class="refs"><h3>官方参考</h3><ul>
+<li><a href="https://uuyc.163.com/docs/wake-on-lan.html">如何设置远程开机</a></li>
+<li><a href="https://uuyc.163.com/docs/control-pc-from-pc.html">电脑远程控制电脑</a></li>
+</ul>
+</div><a class="back" href="#start">回到导读 ↑</a></article>
+<article class="chapter" id="ch-04"><div class="kicker">准备与首次连接　/　第 04 篇</div><h2>为 Mac 开启被控权限</h2><p>Mac 作为被控电脑时，单纯登录还不够。UU 远程官方帮助要求先允许本机被控制，再授权 macOS 辅助功能和录屏与系统录音，并在更改权限后重启客户端。设置与检查都应在 Mac 本机完成，避免外出后才发现列表里没有设备或画面是黑的。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 676 170" aria-label="勾选两项系统权限。允许被控，安全设置中启用。授予权限，辅助功能与录屏。重新启动，让权限生效" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif"><rect width="676" height="170" fill="#edf6ff" rx="12"/><text x="17" y="31" font-weight="600" font-size="16" fill="#3c63a7">图 04</text><text x="83" y="32" font-size="19" font-weight="bold" fill="#182e54">勾选两项系统权限</text><g transform="translate(17 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">1</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">允许被控</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">安全设置中启用</text></g><g transform="translate(239 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">2</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">授予权限</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">辅助功能与录屏</text></g><g transform="translate(461 49)"><rect width="198" height="104" rx="10" fill="#0758bc" stroke="#0758bc"/>
+  <circle cx="24" cy="28" r="12" fill="#81f3ed"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">3</text>
+  <text x="45" y="34" font-size="16" fill="#dfecff">重新启动</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#f9fbff">让权限生效</text></g><path fill="none" d="M221 100h12m-5-5 5 5-5 5M443 100h12m-5-5 5 5-5 5" stroke="#627fba" stroke-width="2.5"/></svg><div class="smallfig"><b>图 04　勾选两项系统权限</b><div><span>允许被控</span><strong>安全设置中启用</strong></div><div><span>授予权限</span><strong>辅助功能与录屏</strong></div><div><span>重新启动</span><strong>让权限生效</strong></div></div></figure>
+
+
+
+<h3>打开被控开关</h3>
+<p>先核对被控 Mac 为 macOS 11.0 或更高版本，两端 UU 远程均为 4.7.0 或更高版本。启动 Mac 上的 UU 远程，点右上角「设置」，切换到「安全」，勾选「允许本设备被控」并保存。之后让 Mac 接入网络，在设备列表确认它出现且在线。</p>
+<h3>给客户端所需权限</h3>
+<p>UU 远程弹出权限窗口时点「去开启」，分别在 macOS「系统设置 → 隐私与安全性 → 辅助功能」和「录屏与系统录音」中找到 UU 远程并勾选。辅助功能用于远端键鼠操作，录屏与系统录音用于观看屏幕。权限名称会随 macOS 版本略有差异，只为可信的 UU 远程应用授予帮助页列出的权限。</p>
+<p>完成勾选后，完全退出并重新启动 UU 远程。回到设备列表检查状态。若屏幕黑或无法操作，先在权限页核对两项是否保留勾选，再重启客户端测试。不要为了排错给其他应用开放同类权限，也不要把「看得到设备」当作已经授权成功。</p>
+<div class="prompt"><div class="between"><span>实操卡　/　可复制</span><button type="button" class="copy" aria-live="polite">复制内容</button></div><pre><code>macOS 版本符合帮助页要求
+安全设置允许本机被控
+辅助功能已勾选 UU 远程
+录屏权限后已重启客户端</code></pre></div>
+
+
+
+<h3>长时间闲置怎么办</h3>
+<p>如果刚测试能连、过一段时间却离线，检查 Mac 是否已睡眠。Mac 版 4.50.0 及以上可在「设置 → 常规 → 让这台 Mac 保持唤醒状态」选择「仅使用电源适配器时」。拔掉电源后会恢复系统睡眠策略，外出前按实际供电方式复测。</p>
+<div class="refs"><h3>官方参考</h3><ul>
+<li><a href="https://uuyc.163.com/docs/control-mac.html">如何远程控制 Mac</a></li>
+<li><a href="https://uuyc.163.com/docs/mac-keep-awake.html">设置 Mac 的唤醒方式</a></li>
+</ul>
+</div><a class="back" href="#start">回到导读 ↑</a></article>
+<article class="chapter" id="ch-05"><div class="kicker">准备与首次连接　/　第 05 篇</div><h2>手机连接查看测试文件</h2><p>先把本书练习 01 的「海报校样.txt」放在电脑桌面上。手机里那张旧截图写着 14:00，电脑上的新文件写着 14:30。这次练习只核对时间，稍后再按第 10 篇取回文件。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 676 170" aria-label="只打开练习副本。核对设备，名称要完全对应。进入桌面，打开测试副本。正常退出，返回设备列表" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif"><rect width="676" height="170" fill="#edf6ff" rx="12"/><text x="17" y="31" font-weight="600" font-size="16" fill="#3c63a7">图 05</text><text x="83" y="32" font-size="19" font-weight="bold" fill="#182e54">只打开练习副本</text><g transform="translate(17 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">1</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">核对设备</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">名称要完全对应</text></g><g transform="translate(239 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">2</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">进入桌面</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">打开测试副本</text></g><g transform="translate(461 49)"><rect width="198" height="104" rx="10" fill="#0758bc" stroke="#0758bc"/>
+  <circle cx="24" cy="28" r="12" fill="#81f3ed"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">3</text>
+  <text x="45" y="34" font-size="16" fill="#dfecff">正常退出</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#f9fbff">返回设备列表</text></g><path fill="none" d="M221 100h12m-5-5 5 5-5 5M443 100h12m-5-5 5 5-5 5" stroke="#627fba" stroke-width="2.5"/></svg><div class="smallfig"><b>图 05　只打开练习副本</b><div><span>核对设备</span><strong>名称要完全对应</strong></div><div><span>进入桌面</span><strong>打开测试副本</strong></div><div><span>正常退出</span><strong>返回设备列表</strong></div></div></figure>
+
+
+
+<h3>从手机进入桌面</h3>
+<p>在 Android 手机或 iPhone 上打开 UU 远程，在设备列表找到已经确认的家中电脑。再次核对名称和系统，再点「进入桌面」。如果设备尚未上线，先看家中电脑是否开机、联网且 UU 远程正在运行。请勿改连相似名称的设备，也不要把连接码或账号验证码提供给陌生来电者。</p>
+<p>进入后可旋转手机调整画面方向，展开侧边工具栏认识「操作」「键盘」「显示桌面」「展示所有窗口」。第一次只把光标移到练习副本，打开后确认能看见「展览时间 14:30」。不要点击保存、删除、发送或共享。</p>
+<h3>看不到时按顺序排查</h3>
+<p>若画面黑，先退出到设备列表并确认网络及被控端在线。若能看到桌面却不能操作，检查家中 Mac 是否已授予辅助功能，或 Windows 端客户端是否处于可控状态。</p>
+<div class="prompt"><div class="between"><span>实操卡　/　可复制</span><button type="button" class="copy" aria-live="polite">复制内容</button></div><pre><code>设备名称与家中标签一致
+测试副本内容为展览时间 14:30
+只打开查看，没有修改或保存
+完成后关闭副本并断开连接</code></pre></div>
+
+
+
+<h3>做完检查退出</h3>
+<p>确认练习文件仍是原有内容，再在远程桌面退出连接，回到设备列表确认不再显示活动会话。如果接下来要离开电脑，先看第 20 篇的自动锁屏步骤。用手机切换到别的应用或直接熄屏，都不能证明这次连接已经结束。</p>
+<div class="refs"><h3>官方参考</h3><ul>
+<li><a href="https://uuyc.163.com/docs/control-pc-from-phone.html">手机如何远程控制电脑</a></li>
+<li><a href="https://uuyc.163.com/help/">网易 UU 远程使用帮助</a></li>
+</ul>
+</div><a class="back" href="#start">回到导读 ↑</a></article>
+<article class="chapter" id="ch-06"><div class="kicker">准备与首次连接　/　第 06 篇</div><h2>电脑连接与结束会话</h2><p>手头有另一台自己的电脑时，可以用大屏对照两份校样。把旧版截图留在眼前这台电脑上，在远程窗口里打开家中的新版。两台电脑都可以是 Windows 或 macOS。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 676 170" aria-label="调整画面后退出。确认设备，检查名称和在线。调画面，用右上角控制中心。断开连接，回到设备列表" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif"><rect width="676" height="170" fill="#edf6ff" rx="12"/><text x="17" y="31" font-weight="600" font-size="16" fill="#3c63a7">图 06</text><text x="83" y="32" font-size="19" font-weight="bold" fill="#182e54">调整画面后退出</text><g transform="translate(17 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">1</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">确认设备</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">检查名称和在线</text></g><g transform="translate(239 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">2</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">调画面</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">用右上角控制中心</text></g><g transform="translate(461 49)"><rect width="198" height="104" rx="10" fill="#0758bc" stroke="#0758bc"/>
+  <circle cx="24" cy="28" r="12" fill="#81f3ed"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">3</text>
+  <text x="45" y="34" font-size="16" fill="#dfecff">断开连接</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#f9fbff">回到设备列表</text></g><path fill="none" d="M221 100h12m-5-5 5 5-5 5M443 100h12m-5-5 5 5-5 5" stroke="#627fba" stroke-width="2.5"/></svg><div class="smallfig"><b>图 06　调整画面后退出</b><div><span>确认设备</span><strong>检查名称和在线</strong></div><div><span>调画面</span><strong>用右上角控制中心</strong></div><div><span>断开连接</span><strong>回到设备列表</strong></div></div></figure>
+
+
+
+<h3>确认目标再连接</h3>
+<p>在主控电脑打开 UU 远程设备列表，先对照被控电脑身边的实体标签。选中后检查设备系统和在线状态，再点「进入桌面」。列表为空时，回到被控端核对网络、账号和客户端运行状态。看到多个相似设备名时先确认，不要挨个尝试。连接失败也不要把访问凭据发给他人代查。</p>
+<h3>按需要调整画面</h3>
+<p>远程桌面右上角打开「控制中心」。官方帮助列出分辨率、画质、窗口、声音与安全等调整项。先保持默认设置，只在文字看不清或窗口比例不合适时更改分辨率或画质，一次调整一项，观察「海报校样.txt」是否清楚。若操作变慢或画面异常，恢复原设置或断开后重新连接。没有需要时不打开其他控制选项。</p>
+<h3>验证断开</h3>
+<p>让远程窗口先保持窗口模式。把它挪到屏幕右侧，左边留给本地旧截图。比对时间后，先关闭远端的练习文件，再从远程窗口断开连接，回到设备列表。此时左边的旧截图仍应在本机打开。若两边都有同名文件，分别查看所在文件夹再做下一步。</p>
+<div class="prompt"><div class="between"><span>实操卡　/　可复制</span><button type="button" class="copy" aria-live="polite">复制内容</button></div><pre><code>目标设备与实体标签相同
+左侧本机旧截图为 14:00
+右侧远程校样为 14:30
+退出远程桌面后返回设备列表</code></pre></div>
+
+
+
+<p>需要把新版带回本机时，按第 09 篇选择传输方向。关闭远程窗口不会把刚刚看见的文件自动复制过来。</p>
+<div class="refs"><h3>官方参考</h3><ul>
+<li><a href="https://uuyc.163.com/docs/control-pc-from-pc.html">电脑如何远程控制电脑</a></li>
+<li><a href="https://uuyc.163.com/docs/">UU 远程帮助中心</a></li>
+</ul>
+</div><a class="back" href="#start">回到导读 ↑</a></article>
+<article class="chapter" id="ch-07"><div class="kicker">远程操作与文件互传　/　第 07 篇</div><h2>手机触控与鼠标操作</h2><p>第一次用手机点电脑桌面，容易把轻触、拖动和鼠标动作混为一谈。先拿家中电脑上的「海报校样.txt」做练习，只查看「展览时间 14:30」，别在原件上试输入或右键菜单。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 676 170" aria-label="从侧栏打开操作工具。进桌面，打开海报校样。工具栏，查看操作模式。收尾，复查文件未变" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif"><rect width="676" height="170" fill="#edf6ff" rx="12"/><text x="17" y="31" font-weight="600" font-size="16" fill="#3c63a7">图 07</text><text x="83" y="32" font-size="19" font-weight="bold" fill="#182e54">从侧栏打开操作工具</text><g transform="translate(17 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">1</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">进桌面</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">打开海报校样</text></g><g transform="translate(239 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">2</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">工具栏</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">查看操作模式</text></g><g transform="translate(461 49)"><rect width="198" height="104" rx="10" fill="#0758bc" stroke="#0758bc"/>
+  <circle cx="24" cy="28" r="12" fill="#81f3ed"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">3</text>
+  <text x="45" y="34" font-size="16" fill="#dfecff">收尾</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#f9fbff">复查文件未变</text></g><path fill="none" d="M221 100h12m-5-5 5 5-5 5M443 100h12m-5-5 5 5-5 5" stroke="#627fba" stroke-width="2.5"/></svg><div class="smallfig"><b>图 07　从侧栏打开操作工具</b><div><span>进桌面</span><strong>打开海报校样</strong></div><div><span>工具栏</span><strong>查看操作模式</strong></div><div><span>收尾</span><strong>复查文件未变</strong></div></div></figure>
+
+
+
+<h3>先从远程桌面侧边栏找操作</h3>
+<p>连接后先让主控手机横放，方便看清桌面和工具栏。点屏幕侧边的工具栏，找「操作」。官方帮助列出了「操作」「键盘」「显示桌面」和「展示所有窗口」等项目。具体按钮会随当前平台和版本变化。如果看到鼠标指针模式或虚拟鼠标，可按界面提示启用，再在测试文件的空白处轻点一次，观察光标是否到位。</p>
+<p>需要右键时，按官方步骤添加按键映射。点侧栏「操作」，打开「按键映射」和「编辑当前方案」。点顶部「+单个按键」，进「功能键」选「鼠标右键模式」，再点右上角「保存」。回到桌面，按住添加的虚拟键位，对文件名轻点或长按。若没有按键映射入口，先确认当前操作情境和版本。</p>
+<h3>结束前确认没有改动</h3>
+<p>若误开了重命名或编辑框，按 Escape 或点击取消。回到文件列表后再次看文件名和内容，确认仍是原件。手机侧栏可以切换显示桌面、展示所有窗口等操作，退出前确认返回的是正在工作的那一台电脑。</p>
+<div class="prompt"><div class="between"><span>实操卡　/　可复制</span><button type="button" class="copy" aria-live="polite">复制内容</button></div><pre><code>先点侧边工具栏
+打开操作并确认模式
+查看文件，不输入文字
+收起菜单，复查原件</code></pre></div>
+
+
+
+<div class="refs"><h3>官方参考</h3><ul>
+<li><a href="https://uuyc.163.com/docs/right-click-mode.html">如何开启鼠标右键模式</a></li>
+<li><a href="https://uuyc.163.com/docs/control-pc-from-phone.html">手机如何远程控制电脑</a></li>
+</ul>
+</div><a class="back" href="#start">回到导读 ↑</a></article>
+<article class="chapter" id="ch-08"><div class="kicker">远程操作与文件互传　/　第 08 篇</div><h2>键盘输入与剪贴板</h2><p>远程桌面里输入文字时，先区分键盘输入与剪贴板同步。手机虚拟键盘更适合短字段，跨设备粘贴是否支持取决于主控端、被控端系统和版本。练习只读出「展览时间 14:30」，不把它贴进原件。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 676 170" aria-label="验证文字同步范围。开键盘，在临时框测试。看权限，检查同步剪贴板。再核对，确认时间数字" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif"><rect width="676" height="170" fill="#edf6ff" rx="12"/><text x="17" y="31" font-weight="600" font-size="16" fill="#3c63a7">图 08</text><text x="83" y="32" font-size="19" font-weight="bold" fill="#182e54">验证文字同步范围</text><g transform="translate(17 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">1</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">开键盘</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">在临时框测试</text></g><g transform="translate(239 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">2</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">看权限</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">检查同步剪贴板</text></g><g transform="translate(461 49)"><rect width="198" height="104" rx="10" fill="#0758bc" stroke="#0758bc"/>
+  <circle cx="24" cy="28" r="12" fill="#81f3ed"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">3</text>
+  <text x="45" y="34" font-size="16" fill="#dfecff">再核对</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#f9fbff">确认时间数字</text></g><path fill="none" d="M221 100h12m-5-5 5 5-5 5M443 100h12m-5-5 5 5-5 5" stroke="#627fba" stroke-width="2.5"/></svg><div class="smallfig"><b>图 08　验证文字同步范围</b><div><span>开键盘</span><strong>在临时框测试</strong></div><div><span>看权限</span><strong>检查同步剪贴板</strong></div><div><span>再核对</span><strong>确认时间数字</strong></div></div></figure>
+
+
+
+<h3>用虚拟键盘测试短文字</h3>
+<p>进入远程桌面侧边工具栏，打开「键盘」。在不会保存的空白输入框中输入「测试」，看文字是否出现在被控电脑。若键盘没有弹出，先点输入框让光标获得焦点，再开键盘。结束时选中测试内容并清除，或直接关闭不保存的空白页面。</p>
+<h3>需要复制粘贴时先核对支持范围</h3>
+<p>桌面客户端之间复制粘贴文本、图片或文件有系统版本要求。官网列出电脑端 Windows 8、macOS 10.14 及以上。移动端与 Windows 间的同步剪贴板只支持纯文本，移动端系统需 Android 8.0 或 iOS 14 及以上。第一次进入远控时若出现剪贴板权限提示，按需开启。如果跳过了，可在远控界面「操作 → 安全」里查看「同步剪贴板」。</p>
+<p>如果家中电脑运行 Windows，先从电脑复制「展览时间 14:30」，再在手机可粘贴的临时文字框里试一次。对不上时不要反复粘贴到原文件，先确认剪贴板开关和系统版本，或改用手机键盘逐字抄录，再比较时间数字。</p>
+<div class="prompt"><div class="between"><span>实操卡　/　可复制</span><button type="button" class="copy" aria-live="polite">复制内容</button></div><pre><code>复制 展览时间 14:30
+查看同步剪贴板状态
+粘贴到临时输入框
+核对冒号和时间数字</code></pre></div>
+
+
+
+<div class="refs"><h3>官方参考</h3><ul>
+<li><a href="https://uuyc.163.com/docs/file-transfer.html">UU远程如何进行文件传输</a></li>
+<li><a href="https://uuyc.163.com/help/">网易UU远程使用帮助</a></li>
+</ul>
+</div><a class="back" href="#start">回到导读 ↑</a></article>
+<article class="chapter" id="ch-09"><div class="kicker">远程操作与文件互传　/　第 09 篇</div><h2>电脑之间传送文件</h2><p>两台电脑互传文件时，可以用设备详情页的「文件传输」，也可以在远控会话内拖拽或复制粘贴。两种入口适用条件不同。先在家中电脑复制「海报校样.txt」，确认副本里有「展览时间 14:30」，只传副本。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 676 170" aria-label="先选对传输方向。开入口，进入文件传输。选副本，指定保存目录。验收，重开检查内容" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif"><rect width="676" height="170" fill="#edf6ff" rx="12"/><text x="17" y="31" font-weight="600" font-size="16" fill="#3c63a7">图 09</text><text x="83" y="32" font-size="19" font-weight="bold" fill="#182e54">先选对传输方向</text><g transform="translate(17 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">1</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">开入口</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">进入文件传输</text></g><g transform="translate(239 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">2</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">选副本</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">指定保存目录</text></g><g transform="translate(461 49)"><rect width="198" height="104" rx="10" fill="#0758bc" stroke="#0758bc"/>
+  <circle cx="24" cy="28" r="12" fill="#81f3ed"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">3</text>
+  <text x="45" y="34" font-size="16" fill="#dfecff">验收</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#f9fbff">重开检查内容</text></g><path fill="none" d="M221 100h12m-5-5 5 5-5 5M443 100h12m-5-5 5 5-5 5" stroke="#627fba" stroke-width="2.5"/></svg><div class="smallfig"><b>图 09　先选对传输方向</b><div><span>开入口</span><strong>进入文件传输</strong></div><div><span>选副本</span><strong>指定保存目录</strong></div><div><span>验收</span><strong>重开检查内容</strong></div></div></figure>
+
+
+
+<h3>先选同账号的文件传输</h3>
+<p>普通「文件传输」要求两台电脑登录同一账号。打开主控电脑设备列表，点目标电脑详情页的「文件传输」。已经进入远控桌面时，也可从「控制中心」或「操作 → 更多」打开。选中文件并查看接收目录，再按页面提示发送。本次只勾选练习文件，避免把同一目录里的私人材料一起发走。</p>
+<h3>看清传输方向再动手</h3>
+<p>两台电脑未登录同一账号时，改用会话内拖拽或复制粘贴。Windows 和 macOS 主控端可以把文件拖进远控窗口，在目标文件夹中松手。被控端向主控端发送时，把文件拖到右下角 UU 悬浮球，再点「发送」。远程协助拖拽要由双方开启「被远程协助时允许文件互传」。</p>
+<p>等状态显示完成，再到目标目录打开副本，确认名称和内容。被控端拖到悬浮球发送的文件会保存到主控端下载文件夹。失败时先查明目的地再重发。取消批量拖拽会停止整批任务，失败后需重发完整文件。</p>
+<div class="prompt"><div class="between"><span>实操卡　/　可复制</span><button type="button" class="copy" aria-live="polite">复制内容</button></div><pre><code>来源 家中电脑
+文件 海报校样练习副本
+方向 家中被控电脑 → 随身主控电脑
+检查 文件存在，时间为 14:30</code></pre></div>
+
+
+
+<div class="refs"><h3>官方参考</h3><ul>
+<li><a href="https://uuyc.163.com/docs/file-transfer.html">如何进行文件传输</a></li>
+<li><a href="https://uuyc.163.com/features/file/">文件传输功能</a></li>
+</ul>
+</div><a class="back" href="#start">回到导读 ↑</a></article>
+<article class="chapter" id="ch-10"><div class="kicker">远程操作与文件互传　/　第 10 篇</div><h2>手机与电脑互传</h2><p>手机可在同账号远控中与 Windows 或 macOS 电脑使用「文件传输」。手机是主控端，目标电脑是被控端。官方建议客户端使用 4.43.0 及以上。先核对设备名称，只取「海报校样.txt」练习副本。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 676 170" aria-label="查清系统与方向。看设备，确认同账号连接。选方式，发送文件或下载。验文件，找到收到副本" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif"><rect width="676" height="170" fill="#edf6ff" rx="12"/><text x="17" y="31" font-weight="600" font-size="16" fill="#3c63a7">图 10</text><text x="83" y="32" font-size="19" font-weight="bold" fill="#182e54">查清系统与方向</text><g transform="translate(17 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">1</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">看设备</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">确认同账号连接</text></g><g transform="translate(239 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">2</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">选方式</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">发送文件或下载</text></g><g transform="translate(461 49)"><rect width="198" height="104" rx="10" fill="#0758bc" stroke="#0758bc"/>
+  <circle cx="24" cy="28" r="12" fill="#81f3ed"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">3</text>
+  <text x="45" y="34" font-size="16" fill="#dfecff">验文件</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#f9fbff">找到收到副本</text></g><path fill="none" d="M221 100h12m-5-5 5 5-5 5M443 100h12m-5-5 5 5-5 5" stroke="#627fba" stroke-width="2.5"/></svg><div class="smallfig"><b>图 10　查清系统与方向</b><div><span>看设备</span><strong>确认同账号连接</strong></div><div><span>选方式</span><strong>发送文件或下载</strong></div><div><span>验文件</span><strong>找到收到副本</strong></div></div></figure>
+
+
+
+<h3>手机向电脑发送</h3>
+<p>手机打开 UU 远程并登录与被控电脑相同的账号，在设备详情页进入「文件传输」。照片或视频选「发送照片&amp;视频」，文件或文件夹选「发送文件」，再确认目标设备和所选内容。接收路径以页面显示为准，避免覆盖现有文件。</p>
+<h3>从电脑取回到手机</h3>
+<p>取回电脑文件时，选「从电脑下载文件到手机」，勾选练习副本并点「下载」。完成后可在手机「已接收」或文件管理器「UU远程」文件夹查看。找不到时，先确认任务完成，再检查页面显示的接收位置和手机存储权限。</p>
+<p>普通文件传输仅适用于同账号远控，不适用于跨账号远程协助。移动端不支持远程桌面内拖拽传文件。移动端与 Windows 的剪贴板只支持纯文本，不能替代图片或附件传输。</p>
+<div class="prompt"><div class="between"><span>实操卡　/　可复制</span><button type="button" class="copy" aria-live="polite">复制内容</button></div><pre><code>确认主控手机已登录
+确认目标电脑在线且属于同账号
+勾选海报校样.txt 并下载到手机
+断开远程桌面，从手机本地打开并核对 14:30</code></pre></div>
+
+
+
+<div class="refs"><h3>官方参考</h3><ul>
+<li><a href="https://uuyc.163.com/docs/file-transfer.html">如何进行文件传输</a></li>
+<li><a href="https://uuyc.163.com/docs/control-pc-from-phone.html">手机如何远程控制电脑</a></li>
+</ul>
+</div><p><a href="#task-1">下载练习用的海报校样 →</a></p><a class="back" href="#start">回到导读 ↑</a></article>
+<article class="chapter" id="ch-11"><div class="kicker">远程操作与文件互传　/　第 11 篇</div><h2>多屏切换与分辨率</h2><p>两台电脑远控时，远端若有多个显示器，顶部会出现各屏幕页签。先确认两端设备名，再切到存放「海报校样.txt」副本的屏幕。多屏切换入口在电脑端，手机侧栏中的「显示桌面」是另一类操作。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 676 170" aria-label="找出目标显示屏。看设备，确认被控电脑。切画面，找到目标窗口。再检查，确认文件副本" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif"><rect width="676" height="170" fill="#edf6ff" rx="12"/><text x="17" y="31" font-weight="600" font-size="16" fill="#3c63a7">图 11</text><text x="83" y="32" font-size="19" font-weight="bold" fill="#182e54">找出目标显示屏</text><g transform="translate(17 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">1</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">看设备</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">确认被控电脑</text></g><g transform="translate(239 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">2</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">切画面</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">找到目标窗口</text></g><g transform="translate(461 49)"><rect width="198" height="104" rx="10" fill="#0758bc" stroke="#0758bc"/>
+  <circle cx="24" cy="28" r="12" fill="#81f3ed"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">3</text>
+  <text x="45" y="34" font-size="16" fill="#dfecff">再检查</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#f9fbff">确认文件副本</text></g><path fill="none" d="M221 100h12m-5-5 5 5-5 5M443 100h12m-5-5 5 5-5 5" stroke="#627fba" stroke-width="2.5"/></svg><div class="smallfig"><b>图 11　找出目标显示屏</b><div><span>看设备</span><strong>确认被控电脑</strong></div><div><span>切画面</span><strong>找到目标窗口</strong></div><div><span>再检查</span><strong>确认文件副本</strong></div></div></figure>
+
+
+
+<h3>从工具栏切换桌面视图</h3>
+<p>在 Windows 或 macOS 电脑主控端连接后，查看远控窗口顶部屏幕页签。点击对应标签切换画面，用桌面背景、任务栏或窗口标题确认位置。Windows 被控端可按 Ctrl + Alt + 左右方向键切换屏幕。macOS 被控端可按 Option + Command + B 或 N。需要同时查看多屏时，按住屏幕页签并拖出，屏幕会在独立远控窗口显示。</p>
+<h3>调整缩放并核对落点</h3>
+<p>如只想调整单屏，可打开右上角「控制中心」查看分辨率、画质和窗口设置。虚拟屏只能在同账号远控中由 Windows 或 macOS 电脑主控端创建，手机端没有创建入口。先逐个点现有屏幕页签找文件，不要为找文件随意新建屏幕。</p>
+<p>找到副本后打开并确认内容为 14:30。外接 Mac 显示器的部分分辨率会受系统限制。远程协助不支持创建虚拟屏。</p>
+<div class="prompt"><div class="between"><span>实操卡　/　可复制</span><button type="button" class="copy" aria-live="polite">复制内容</button></div><pre><code>确认当前设备名称
+切换显示桌面或窗口
+找到海报校样练习副本
+记录当前分辨率选项</code></pre></div>
+
+
+
+<div class="refs"><h3>官方参考</h3><ul>
+<li><a href="https://uuyc.163.com/docs/multi-monitor.html">如何进行多屏幕控制</a></li>
+<li><a href="https://uuyc.163.com/docs/virtual-display.html">如何创建虚拟屏扩展显示空间</a></li>
+</ul>
+</div><a class="back" href="#start">回到导读 ↑</a></article>
+<article class="chapter" id="ch-12"><div class="kicker">远程操作与文件互传　/　第 12 篇</div><h2>画质与卡顿调节</h2><p>卡顿不一定是画质过高，也可能是网络或电脑负载变化。调整前先记下当前画面和连接状态，再在「海报校样.txt」副本上观察文字是否清晰。只降低一项参数，等变化稳定后再决定是否保留。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 676 170" aria-label="一次调整一个选项。记当前，先保存原设置。单项试，观察画面和延迟。可恢复，必要时还原" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif"><rect width="676" height="170" fill="#edf6ff" rx="12"/><text x="17" y="31" font-weight="600" font-size="16" fill="#3c63a7">图 12</text><text x="83" y="32" font-size="19" font-weight="bold" fill="#182e54">一次调整一个选项</text><g transform="translate(17 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">1</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">记当前</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">先保存原设置</text></g><g transform="translate(239 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">2</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">单项试</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">观察画面和延迟</text></g><g transform="translate(461 49)"><rect width="198" height="104" rx="10" fill="#0758bc" stroke="#0758bc"/>
+  <circle cx="24" cy="28" r="12" fill="#81f3ed"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">3</text>
+  <text x="45" y="34" font-size="16" fill="#dfecff">可恢复</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#f9fbff">必要时还原</text></g><path fill="none" d="M221 100h12m-5-5 5 5-5 5M443 100h12m-5-5 5 5-5 5" stroke="#627fba" stroke-width="2.5"/></svg><div class="smallfig"><b>图 12　一次调整一个选项</b><div><span>记当前</span><strong>先保存原设置</strong></div><div><span>单项试</span><strong>观察画面和延迟</strong></div><div><span>可恢复</span><strong>必要时还原</strong></div></div></figure>
+
+
+
+<h3>先看连接控制中心</h3>
+<p>桌面远控时，点击右上角「控制中心」。官网列出的设置包括分辨率、画质、窗口和声音。手机端按侧边工具栏查看本版本提供的显示设置。降低分辨率或画质后，观察小字、窗口边缘和指针是否更容易跟上。若读字困难，可以还原原值。不要同时降低多项设置，以免不知道是哪项产生影响。</p>
+<h3>区分画质问题与连接问题</h3>
+<p>先等待几秒，观察延迟是否自行恢复。若只有画面细节模糊而操作及时，可调整画质或分辨率。若指针和点击也滞后，先检查本地网络连接，再暂停同步、下载等高占用任务。手机可以切换到稳定的 Wi-Fi，但连接途中的切换可能造成短暂中断，等客户端恢复后重新确认当前设备。</p>
+<p>高分辨率和高帧率受设备、屏幕、网络及客户端支持影响，不代表每种组合都能选 4K 或 144 帧。若当前设置没有帧率项目，不要寻找未经确认的隐藏开关。短测后再决定是否恢复默认设置。</p>
+<div class="prompt"><div class="between"><span>实操卡　/　可复制</span><button type="button" class="copy" aria-live="polite">复制内容</button></div><pre><code>先记下画质和分辨率
+只调一项后等待稳定
+对照文字清晰度和点击延迟
+必要时恢复原设置</code></pre></div>
+
+
+
+<div class="refs"><h3>官方参考</h3><ul>
+<li><a href="https://uuyc.163.com/docs/control-pc-from-pc.html">电脑如何远程控制电脑</a></li>
+<li><a href="https://uuyc.163.com/features/work/">远程办公场景</a></li>
+</ul>
+</div><a class="back" href="#start">回到导读 ↑</a></article>
+<article class="chapter" id="ch-13"><div class="kicker">协助、隐私与扩展功能　/　第 13 篇</div><h2>安全远程协助亲友</h2><p>家人打电话说，电脑上的字太小了。先回拨熟悉的号码，约定只调整显示字号。让对方关好聊天、网银和私人文件，留在电脑前观察，随时可以要求断开。对方无需把账号借给你。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 676 170" aria-label="核对设备后再连接。先确认，核实对方身份。限时码，只给设备信息。断连接，关闭协助权限" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif"><rect width="676" height="170" fill="#edf6ff" rx="12"/><text x="17" y="31" font-weight="600" font-size="16" fill="#3c63a7">图 13</text><text x="83" y="32" font-size="19" font-weight="bold" fill="#182e54">核对设备后再连接</text><g transform="translate(17 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">1</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">先确认</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">核实对方身份</text></g><g transform="translate(239 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">2</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">限时码</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">只给设备信息</text></g><g transform="translate(461 49)"><rect width="198" height="104" rx="10" fill="#0758bc" stroke="#0758bc"/>
+  <circle cx="24" cy="28" r="12" fill="#81f3ed"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">3</text>
+  <text x="45" y="34" font-size="16" fill="#dfecff">断连接</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#f9fbff">关闭协助权限</text></g><path fill="none" d="M221 100h12m-5-5 5 5-5 5M443 100h12m-5-5 5 5-5 5" stroke="#627fba" stroke-width="2.5"/></svg><div class="smallfig"><b>图 13　核对设备后再连接</b><div><span>先确认</span><strong>核实对方身份</strong></div><div><span>限时码</span><strong>只给设备信息</strong></div><div><span>断连接</span><strong>关闭协助权限</strong></div></div></figure>
+
+
+
+<h3>由被协助者准备会话</h3>
+<p>请亲友在电脑端进入「设置 → 安全」，开启「允许他人远程协助」。偶尔帮忙可选「仅使用临时验证码」，把自动刷新设为「每次远控结束」。只通过刚确认的私聊渠道提供本设备的 ID 和临时协助码，绝不提供短信登录码或支付验证码。</p>
+<h3>确认设备并结束授权</h3>
+<p>协助者登录 UU 远程，进入「远程协助 → 开始协助」，在「伙伴的设备 ID」处填写对方提供的信息，点「连接」。默认验证码连接需要 ID 和验证码。Windows 被协助端还能选免密或双重验证，前者只需 ID，后者还需验证码，两者都要机主在 60 秒内点「允许」。Mac 被协助端仅支持验证码连接。</p>
+<p>调好字号后请对方试读，确认满意再断开。请机主检查临时码已更换，若只需这一次协助，再关闭「允许他人远程协助」。</p>
+<div class="prompt"><div class="between"><span>实操卡　/　可复制</span><button type="button" class="copy" aria-live="polite">复制内容</button></div><pre><code>电话核对设备名和问题
+临时提供设备 ID 与验证码
+确认连接对象后只做约定事项
+结束连接并关闭临时协助</code></pre></div>
+
+
+
+<div class="refs"><h3>官方参考</h3><ul>
+<li><a href="https://uuyc.163.com/docs/remote-assistance.html">如何远程协助他人电脑</a></li>
+<li><a href="https://uuyc.163.com/features/privacy/">隐私防护功能</a></li>
+</ul>
+</div><details class="sample"><summary>对照范例 · 一次临时协助的交接记录</summary><p><strong>请求</strong>　家人想把电脑显示的文字调大，同意我只调整显示设置。双方已经用平时联系的电话核对身份。</p>
+<p><strong>协助前</strong>　请机主关掉聊天和付款窗口，自己保管手机。先记下原来的缩放比例，以便看不习惯时恢复。</p>
+<p><strong>处理结果</strong>　把显示缩放调高一档，请机主读一遍桌面文字，并打开常用窗口确认按钮没有被挡住。若出现遮挡，恢复刚才记下的比例。</p>
+<p><strong>结束确认</strong>　双方确认连接已断开。机主刷新临时验证码，临时需要结束后关闭「允许他人远程协助」。没有保存设备验证码、邀请链接或屏幕截图。</p>
+</details><a class="back" href="#start">回到导读 ↑</a></article>
+<article class="chapter" id="ch-14"><div class="kicker">协助、隐私与扩展功能　/　第 14 篇</div><h2>开启隐私屏并确认恢复</h2><p>远程桌面开启防窥模式后，被控端现场屏幕会显示遮挡画面或关闭显示，保护桌面内容免于旁人看到。UU 远程提供隐私屏保和关闭显示屏两种方式，后者只支持 Windows 被控端。先了解当前模式对本地使用者的影响，并记住解除方法，再用于实际工作。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 676 170" aria-label="远端画面与现场屏幕。确认现场，没人需看屏幕。远端检查，确认画面仍可用。退出恢复，现场核实显示" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif"><rect width="676" height="170" fill="#edf6ff" rx="12"/><text x="17" y="31" font-weight="600" font-size="16" fill="#3c63a7">图 14</text><text x="83" y="32" font-size="19" font-weight="bold" fill="#182e54">远端画面与现场屏幕</text><g transform="translate(17 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">1</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">确认现场</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">没人需看屏幕</text></g><g transform="translate(239 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">2</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">远端检查</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">确认画面仍可用</text></g><g transform="translate(461 49)"><rect width="198" height="104" rx="10" fill="#0758bc" stroke="#0758bc"/>
+  <circle cx="24" cy="28" r="12" fill="#81f3ed"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">3</text>
+  <text x="45" y="34" font-size="16" fill="#dfecff">退出恢复</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#f9fbff">现场核实显示</text></g><path fill="none" d="M221 100h12m-5-5 5 5-5 5M443 100h12m-5-5 5 5-5 5" stroke="#627fba" stroke-width="2.5"/></svg><div class="smallfig"><b>图 14　远端画面与现场屏幕</b><div><span>确认现场</span><strong>没人需看屏幕</strong></div><div><span>远端检查</span><strong>确认画面仍可用</strong></div><div><span>退出恢复</span><strong>现场核实显示</strong></div></div></figure>
+
+
+
+<h3>按设备找到安全选项</h3>
+<p>电脑控制 Windows 或 macOS 时，在远控界面打开右上角「控制中心」或悬浮球，进入「安全」，再设置「被控端防窥模式」。手机和平板控制电脑时，打开侧边工具栏，依次进入「操作」和「安全」。选择隐私屏保时，可以使用 UU 远程提供的图片，也可以按官方格式、尺寸和大小要求添加自定义图片。打开后检查自己仍能在远端看清并操作桌面。</p>
+<h3>现场恢复与单次解除</h3>
+<p>被控电脑旁边的人需要临时解除防窥时，可在本地键盘使用官方快捷键。Windows 默认是 Ctrl + Alt + P，macOS 默认是 Control + Option + P。解除后电脑会自动锁屏，需由在场人员正常解锁。这个动作只是临时解除，下一次远控仍会依照原有模式生效。结束连接或遇到断线后，应确认现场状态。不要让不知道该功能的人误以为显示器或系统出了故障。</p>
+<div class="prompt"><div class="between"><span>实操卡　/　可复制</span><button type="button" class="copy" aria-live="polite">复制内容</button></div><pre><code>使用前　确认现场人员知道屏幕会变化
+结束时　查看被控屏幕和锁定状态
+临时解除　本地快捷键后由用户解锁</code></pre></div>
+
+
+
+<div class="refs"><h3>官方参考</h3><ul>
+<li><a href="https://uuyc.163.com/docs/privacy-screen.html">如何开启隐私屏</a></li>
+<li><a href="https://uuyc.163.com/features/privacy/">隐私防护功能介绍</a></li>
+</ul>
+</div><a class="back" href="#start">回到导读 ↑</a></article>
+<article class="chapter" id="ch-15"><div class="kicker">协助、隐私与扩展功能　/　第 15 篇</div><h2>出门前测试远程开机</h2><p>UU 远程的远程开机用于经过配置的 Windows 被控电脑。网卡与主板必须支持 Wake on LAN（WOL），电脑所在局域网还要有一台在线辅助设备发送唤醒指令。电脑完全切断电源或辅助设备离线时无法唤醒，先在现场完成测试。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 676 170" aria-label="先在家验证唤醒。核对设备，检查当前支持。短测唤醒，确认重新在线。准备退路，保留开机方案" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif"><rect width="676" height="170" fill="#edf6ff" rx="12"/><text x="17" y="31" font-weight="600" font-size="16" fill="#3c63a7">图 15</text><text x="83" y="32" font-size="19" font-weight="bold" fill="#182e54">先在家验证唤醒</text><g transform="translate(17 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">1</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">核对设备</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">检查当前支持</text></g><g transform="translate(239 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">2</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">短测唤醒</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">确认重新在线</text></g><g transform="translate(461 49)"><rect width="198" height="104" rx="10" fill="#0758bc" stroke="#0758bc"/>
+  <circle cx="24" cy="28" r="12" fill="#81f3ed"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">3</text>
+  <text x="45" y="34" font-size="16" fill="#dfecff">准备退路</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#f9fbff">保留开机方案</text></g><path fill="none" d="M221 100h12m-5-5 5 5-5 5M443 100h12m-5-5 5 5-5 5" stroke="#627fba" stroke-width="2.5"/></svg><div class="smallfig"><b>图 15　先在家验证唤醒</b><div><span>核对设备</span><strong>检查当前支持</strong></div><div><span>短测唤醒</span><strong>确认重新在线</strong></div><div><span>准备退路</span><strong>保留开机方案</strong></div></div></figure>
+
+
+
+<h3>留在家中配置与测试</h3>
+<p>先在 Windows 被控端登录 UU 远程，进入「设置」里的「开机自动启动」，开启「允许通过远程开机启动」。如果设备尚未设置网络唤醒，从 UU 远程提供的配置指引开始，检查网卡与主板能力。不同网卡、主板的菜单名称不一样，按该机型说明完成。再确认同一局域网有在线的电脑、移动设备或受支持的路由设备作为辅助开机设备。使用官方流程运行「开机测试」，等被控设备重新上线。</p>
+<h3>出门前确认两侧</h3>
+<p>测试成功后，在登录同一账号的主控端找到对应 Windows 设备卡片，确认出现「远程开机」按钮。若用 Android 作为辅助设备，按官方说明打开 UU 远程 App「我的」里的设置，启用 Wake on LAN 支持。出门前再次确认辅助设备仍在线。设备没通过测试时保留现场开机安排，不要通过开放路由器端口补救。家用电脑还可确认 UU 远程开机自启已开启，以便唤醒后上线。</p>
+<div class="prompt"><div class="between"><span>实操卡　/　可复制</span><button type="button" class="copy" aria-live="polite">复制内容</button></div><pre><code>被控端　确认 Windows 唤醒测试成功
+辅助端　确认同一局域网设备在线
+出门前　主控设备卡片显示开机按钮</code></pre></div>
+
+
+
+<div class="refs"><h3>官方参考</h3><ul>
+<li><a href="https://uuyc.163.com/docs/wake-on-lan.html">远程开机设置完整步骤</a></li>
+<li><a href="https://uuyc.163.com/features/wol/">UU 远程开机功能介绍</a></li>
+</ul>
+</div><a class="back" href="#start">回到导读 ↑</a></article>
+<article class="chapter" id="ch-16"><div class="kicker">协助、隐私与扩展功能　/　第 16 篇</div><h2>检查游戏按键方案</h2><p>远程游戏是否顺手，取决于画面连接、游戏输入和实际使用的控制端。先通过 UU 远程官方游戏页查看玩法，再核对手柄对应系统的支持列表。Windows、Android、iOS、Mac 支持型号各不相同，非列出的手柄还可能需要在手柄上切换连接模式。先从不会影响进度的标题画面或安全菜单开始，不把一台设备的操作方式套到另一台设备。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 676 170" aria-label="从安全菜单开始试。进入菜单，选可退出场景。逐项按键，确认实际响应。保留原案，异常及时恢复" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif"><rect width="676" height="170" fill="#edf6ff" rx="12"/><text x="17" y="31" font-weight="600" font-size="16" fill="#3c63a7">图 16</text><text x="83" y="32" font-size="19" font-weight="bold" fill="#182e54">从安全菜单开始试</text><g transform="translate(17 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">1</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">进入菜单</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">选可退出场景</text></g><g transform="translate(239 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">2</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">逐项按键</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">确认实际响应</text></g><g transform="translate(461 49)"><rect width="198" height="104" rx="10" fill="#0758bc" stroke="#0758bc"/>
+  <circle cx="24" cy="28" r="12" fill="#81f3ed"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">3</text>
+  <text x="45" y="34" font-size="16" fill="#dfecff">保留原案</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#f9fbff">异常及时恢复</text></g><path fill="none" d="M221 100h12m-5-5 5 5-5 5M443 100h12m-5-5 5 5-5 5" stroke="#627fba" stroke-width="2.5"/></svg><div class="smallfig"><b>图 16　从安全菜单开始试</b><div><span>进入菜单</span><strong>选可退出场景</strong></div><div><span>逐项按键</span><strong>确认实际响应</strong></div><div><span>保留原案</span><strong>异常及时恢复</strong></div></div></figure>
+
+
+
+<h3>在安全场景检查输入</h3>
+<p>先在被控电脑启动游戏，停在容易返回的标题菜单。连接后逐项试方向、确认、返回等常用动作，确认指令落在远端游戏而不是控制端本机。如果使用手柄，先分辨游戏原生的手柄支持和把手柄映射为键盘鼠标两种方式。在支持该功能的电视端，长按手柄 Start 键可在手柄直连与键鼠映射之间切换。在当前控制端没有该选项时，不要假定所有设备都支持同样操作。</p>
+<h3>查看方案，保留已有设置</h3>
+<p>若工具栏显示「外设」「手柄」或「切换手柄映射方案」，先打开查看现用映射。官方帮助说明部分映射列表暂不支持自定义修改。因此，遇到动作不合时，先换回能确认的已有方案并检查游戏自身设置，不要寻找未知第三方映射工具。开始游戏前确认可以随时退回菜单。出现连续误触、视角乱移或按键无响应时暂停操作，再核实手柄连接和当前模式。</p>
+<div class="prompt"><div class="between"><span>实操卡　/　可复制</span><button type="button" class="copy" aria-live="polite">复制内容</button></div><pre><code>场景　标题菜单或可退出页面
+核对　方向、确认、返回各一次
+异常　暂停，回到已知映射方案</code></pre></div>
+
+
+
+<div class="refs"><h3>官方参考</h3><ul>
+<li><a href="https://uuyc.163.com/games/">UU 远程游戏功能</a></li>
+<li><a href="https://uuyc.163.com/docs/gamepad.html">游戏手柄和映射方案帮助</a></li>
+</ul>
+</div><a class="back" href="#start">回到导读 ↑</a></article>
+<article class="chapter" id="ch-17"><div class="kicker">协助、隐私与扩展功能　/　第 17 篇</div><h2>把平板当作无线副屏</h2><p>UU 远程无线副屏可把同账号下的 Android 或 iOS 手机、平板扩展为 Windows 或 macOS 电脑的副屏。电脑只可作主屏。官方当前推荐两端 UU 远程 4.46.0 及以上，系统要求为 Windows 8、macOS 11.0、Android 8.0、iOS 14.0 及以上。主副屏登录同一账号并连上服务器。移动副屏需保持 UU 远程在前台，且不可同时远控或传文件。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 676 170" aria-label="核对摆放与显示设置。建立连接，试开无敏内容。调整位置，核对跨屏方向。断开连接，检查桌面恢复" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif"><rect width="676" height="170" fill="#edf6ff" rx="12"/><text x="17" y="31" font-weight="600" font-size="16" fill="#3c63a7">图 17</text><text x="83" y="32" font-size="19" font-weight="bold" fill="#182e54">核对摆放与显示设置</text><g transform="translate(17 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">1</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">建立连接</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">试开无敏内容</text></g><g transform="translate(239 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">2</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">调整位置</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">核对跨屏方向</text></g><g transform="translate(461 49)"><rect width="198" height="104" rx="10" fill="#0758bc" stroke="#0758bc"/>
+  <circle cx="24" cy="28" r="12" fill="#81f3ed"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">3</text>
+  <text x="45" y="34" font-size="16" fill="#dfecff">断开连接</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#f9fbff">检查桌面恢复</text></g><path fill="none" d="M221 100h12m-5-5 5 5-5 5M443 100h12m-5-5 5 5-5 5" stroke="#627fba" stroke-width="2.5"/></svg><div class="smallfig"><b>图 17　核对摆放与显示设置</b><div><span>建立连接</span><strong>试开无敏内容</strong></div><div><span>调整位置</span><strong>核对跨屏方向</strong></div><div><span>断开连接</span><strong>检查桌面恢复</strong></div></div></figure>
+
+
+
+<h3>配对移动设备</h3>
+<p>在 Windows 或 macOS 主屏打开「无线副屏」，从列表选择同账号登录的 Android 或 iOS 手机、平板，等状态显示「已连接」。macOS 主屏还需在「设置 → 安全」中打开「允许同账号控制本设备」。先把一个无敏感测试窗口拖出主屏，确认副屏显示扩展桌面。副屏默认只查看，需操作电脑时再按需切换操作模式。</p>
+<h3>校准位置并安全退出</h3>
+<p>在电脑显示设置查看屏幕排列，再把手机或平板放到对应方向。鼠标移过主屏边缘，确认它进入正确的副屏。文字不合适时分别调整缩放或分辨率。结束时先把工作窗口拖回主屏，再断开无线副屏，检查系统布局是否恢复。若找不到窗口，先重新连接副屏，检查窗口是否停留在扩展区域。</p>
+<div class="prompt"><div class="between"><span>实操卡　/　可复制</span><button type="button" class="copy" aria-live="polite">复制内容</button></div><pre><code>同账号　核对主屏和移动副屏
+试显示　打开无敏感窗口并移动
+退出　窗口移回主屏，检查显示设置</code></pre></div>
+
+
+
+<div class="refs"><h3>官方参考</h3><ul>
+<li><a href="https://uuyc.163.com/docs/wireless-display.html">如何在电脑上扩展无线副屏</a></li>
+<li><a href="https://uuyc.163.com/features/wireless-screen/">无线副屏功能介绍</a></li>
+</ul>
+</div><a class="back" href="#start">回到导读 ↑</a></article>
+<article class="chapter" id="ch-18"><div class="kicker">排障与安全收尾　/　第 18 篇</div><h2>按连接状态逐步排障</h2><p>远程连接问题可按设备离线、连接失败、桌面黑屏三种状态逐层查看。每次只检查一项，并记录客户端状态。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 676 170" aria-label="在线与显示分开查。设备离线，检查电源网络。连接失败，查看登录提示。桌面黑屏，检查加载显示" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif"><rect width="676" height="170" fill="#edf6ff" rx="12"/><text x="17" y="31" font-weight="600" font-size="16" fill="#3c63a7">图 18</text><text x="83" y="32" font-size="19" font-weight="bold" fill="#182e54">在线与显示分开查</text><g transform="translate(17 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">1</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">设备离线</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">检查电源网络</text></g><g transform="translate(239 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">2</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">连接失败</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">查看登录提示</text></g><g transform="translate(461 49)"><rect width="198" height="104" rx="10" fill="#0758bc" stroke="#0758bc"/>
+  <circle cx="24" cy="28" r="12" fill="#81f3ed"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">3</text>
+  <text x="45" y="34" font-size="16" fill="#dfecff">桌面黑屏</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#f9fbff">检查加载显示</text></g><path fill="none" d="M221 100h12m-5-5 5 5-5 5M443 100h12m-5-5 5 5-5 5" stroke="#627fba" stroke-width="2.5"/></svg><div class="smallfig"><b>图 18　在线与显示分开查</b><div><span>设备离线</span><strong>检查电源网络</strong></div><div><span>连接失败</span><strong>查看登录提示</strong></div><div><span>桌面黑屏</span><strong>检查加载显示</strong></div></div></figure>
+
+
+
+<h3>先检查设备是否在线</h3>
+<p>如果设备列表显示离线，先确认被控电脑电源和网络正常，UU 远程已启动并可登录。设备卡片已有在线状态但连接失败时，核对登录状态、所选设备和错误提示，记下完整错误码。已连接但黑屏时，先等待画面加载，再查看被控电脑显示状态。macOS 被控端要在「系统设置 → 隐私与安全性」中分别允许 UU 远程使用「录屏与系统录音」和「辅助功能」，授权后重启客户端。按官方页面对照当前场景。</p>
+<h3>每次只检查一个原因</h3>
+<p>先记下原状态，然后只做一个常规操作，例如确认网络恢复或按官方说明重启客户端。再重试原先失败的步骤并记录结果。错误码需连同发生步骤一起核对。例如，登录时错误码 -100，官方建议检查网络限制。启动时报 -100 则可能是安全软件或去广告插件拦截。不要关闭防火墙、防护软件或开放公网端口来试。设备无人看管、有文件待保存或他人正在使用时，先停止操作并联系现场人员。</p>
+<div class="prompt"><div class="between"><span>实操卡　/　可复制</span><button type="button" class="copy" aria-live="polite">复制内容</button></div><pre><code>设备离线　查看电脑电源、网络和应用
+在线难连　核对账号、设备与错误码
+已连接黑屏　核对画面、权限和系统状态</code></pre></div>
+
+
+
+<div class="refs"><h3>官方参考</h3><ul>
+<li><a href="https://uuyc.163.com/docs/error-codes.html">错误码解决方法</a></li>
+<li><a href="https://uuyc.163.com/docs/control-mac.html">如何远程控制 Mac</a></li>
+</ul>
+</div><a class="back" href="#start">回到导读 ↑</a></article>
+<article class="chapter" id="ch-19"><div class="kicker">排障与安全收尾　/　第 19 篇</div><h2>记录问题并反馈官方</h2><p>向官方反馈时，记录故障步骤和时间，再整理两端系统、版本及完整错误码。不要提交账号密码、设备验证码、未脱敏截图或私人文件。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 676 170" aria-label="写清时间设备与现象。整理步骤，预期与实际结果。删去敏感，核对附件内容。官方提交，保留回执编号" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif"><rect width="676" height="170" fill="#edf6ff" rx="12"/><text x="17" y="31" font-weight="600" font-size="16" fill="#3c63a7">图 19</text><text x="83" y="32" font-size="19" font-weight="bold" fill="#182e54">写清时间设备与现象</text><g transform="translate(17 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">1</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">整理步骤</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">预期与实际结果</text></g><g transform="translate(239 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">2</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">删去敏感</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">核对附件内容</text></g><g transform="translate(461 49)"><rect width="198" height="104" rx="10" fill="#0758bc" stroke="#0758bc"/>
+  <circle cx="24" cy="28" r="12" fill="#81f3ed"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">3</text>
+  <text x="45" y="34" font-size="16" fill="#dfecff">官方提交</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#f9fbff">保留回执编号</text></g><path fill="none" d="M221 100h12m-5-5 5 5-5 5M443 100h12m-5-5 5 5-5 5" stroke="#627fba" stroke-width="2.5"/></svg><div class="smallfig"><b>图 19　写清时间设备与现象</b><div><span>整理步骤</span><strong>预期与实际结果</strong></div><div><span>删去敏感</span><strong>核对附件内容</strong></div><div><span>官方提交</span><strong>保留回执编号</strong></div></div></figure>
+
+
+
+<h3>记录可复现步骤</h3>
+<p>先写下预期结果和实际情况，例如「14:30 手机连接在线的自用电脑，进入桌面后黑屏」。注明日期、时区、控制端与被控端操作系统和 UU 远程客户端版本，以及完整错误码。说明在哪种网络下发生，问题是否持续或间歇出现。若是输入或音画故障，描述按键、画面或声音的可观察变化，不要记录无关的私人内容。再按官方错误码页面找对应操作场景，不要据一个数字直接套用其它问题的解决办法。</p>
+<h3>通过帮助中心反馈</h3>
+<p>电脑端在右上角菜单选择「使用帮助 → 帮助与反馈」。移动端打开「我的 → 帮助与反馈」或「在线客服」。提交截图前检查验证码、密码、通知和私人文件名。只按官方入口要求上传必要附件，并保存反馈回执以便续报。</p>
+<div class="prompt"><div class="between"><span>实操卡　/　可复制</span><button type="button" class="copy" aria-live="polite">复制内容</button></div><pre><code>发生时间　日期、时间与时区
+设备信息　两端系统和 UU 版本
+过程结果　操作步骤、错误码、实际表现</code></pre></div>
+
+
+
+<div class="refs"><h3>官方参考</h3><ul>
+<li><a href="https://uuyc.163.com/docs/send-feedback.html">如何向 UU 远程反馈问题</a></li>
+<li><a href="https://uuyc.163.com/docs/error-codes.html">错误码解决方法</a></li>
+</ul>
+</div><a class="back" href="#start">回到导读 ↑</a></article>
+<article class="chapter" id="ch-20"><div class="kicker">排障与安全收尾　/　第 20 篇</div><h2>断开连接，再检查一次锁屏</h2><p>真正出门之前，给自己做一次完整演练。把家中电脑当作被控端，带上手机走到另一个房间。目标有两个，手机拿到正确的校样，电脑在你离开后也不会把桌面留给路过的人。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 676 170" aria-label="离开前的三次确认。取文件，在手机本地打开。断连接，现场确认已锁屏。再检查，能解锁且原件在" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif"><rect width="676" height="170" fill="#edf6ff" rx="12"/><text x="17" y="31" font-weight="600" font-size="16" fill="#3c63a7">图 20</text><text x="83" y="32" font-size="19" font-weight="bold" fill="#182e54">离开前的三次确认</text><g transform="translate(17 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">1</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">取文件</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">在手机本地打开</text></g><g transform="translate(239 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#bed9ef"/>
+  <circle cx="24" cy="28" r="12" fill="#e3ecff"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">2</text>
+  <text x="45" y="34" font-size="16" fill="#3159a7">断连接</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#182e54">现场确认已锁屏</text></g><g transform="translate(461 49)"><rect width="198" height="104" rx="10" fill="#0758bc" stroke="#0758bc"/>
+  <circle cx="24" cy="28" r="12" fill="#81f3ed"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#213d80">3</text>
+  <text x="45" y="34" font-size="16" fill="#dfecff">再检查</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#f9fbff">能解锁且原件在</text></g><path fill="none" d="M221 100h12m-5-5 5 5-5 5M443 100h12m-5-5 5 5-5 5" stroke="#627fba" stroke-width="2.5"/></svg><div class="smallfig"><b>图 20　离开前的三次确认</b><div><span>取文件</span><strong>在手机本地打开</strong></div><div><span>断连接</span><strong>现场确认已锁屏</strong></div><div><span>再检查</span><strong>能解锁且原件在</strong></div></div></figure>
+
+
+
+<h3>在断开前选对锁</h3>
+<p>手机进入远程桌面后，打开侧边工具栏的「操作 → 安全」，查看「被控端自动锁屏」。电脑作为主控端时，从远程窗口右上角的「控制中心 → 安全」查找这个开关。先确认自己能正常解锁被控电脑，再按需要开启。</p>
+<p>「客户端安全锁定」管的是本机上的 UU 远程设置和退出操作。即使已锁定客户端，远程连接仍可能正常建立。想让系统在远控结束时锁屏，要检查上面的自动锁屏开关。</p>
+<h3>把三件事分开验证</h3>
+<p>按第 10 篇下载校样，打开手机里接收的文件。关掉远端打开的练习窗口，主动结束这次桌面连接，回到电脑前观察系统是否已锁屏。别用手机熄屏代替断开。</p>
+<div class="prompt"><div class="between"><span>实操卡　/　可复制</span><button type="button" class="copy" aria-live="polite">复制内容</button></div><pre><code>□ 手机本地能打开海报校样.txt，内容为展览时间 14:30
+□ 主控端已结束远程桌面，被控电脑按预期锁屏
+□ 我能重新解锁，家中电脑上的原件仍然完好</code></pre></div>
+
+
+
+<p>如需确认以后还能访问自己的电脑，再连一次，验证后再次断开并检查锁屏。若这次只是临时帮助亲友，还要请机主按第 13 篇收回临时协助权限，不能把锁屏当成撤销授权。</p>
+<div class="refs"><h3>官方参考</h3><ul>
+<li><a href="https://uuyc.163.com/docs/auto-lock.html">断开远控后自动锁屏</a></li>
+<li><a href="https://uuyc.163.com/docs/security-lock.html">客户端安全锁定</a></li>
+</ul>
+</div><p><a class="calc" href="examples/check.html">打开出门前自检表 →</a></p><a class="back" href="#start">回到导读 ↑</a></article>
+<article class="exercise" id="task-1"><div class="kicker">自测　/　练习 01</div><h2>取回校样，辨认正确版本</h2><p>在家中电脑上保存练习材料。假设手机里已有一张写着 14:00 的旧截图。只用自己的两台设备，从电脑下载这份文本到手机。</p><details class="raw"><summary>查看原始材料 · 海报校样.txt</summary><pre>海报校样
+展览时间 14:30
+版本 B · 已复核
+仅供远程取件练习</pre><a download="海报校样.txt" href="data:text/plain;base64,5rW35oql5qCh5qC3CuWxleiniOaXtumXtCAxNDozMArniYjmnKwgQiDCtyDlt7LlpI3moLgK5LuF5L6b6L+c56iL5Y+W5Lu257uD5LmgCg==">保存练习材料</a></details><div class="prompt"><div class="between"><span>实操卡　/　可复制</span><button type="button" class="copy" aria-live="polite">复制内容</button></div><pre><code>本地文件名 ______　版本 ______
+实际时间 ______　断开后能否打开 ______</code></pre></div><details class="answer"><summary>查看参考答案</summary><p>在手机的「已接收」或本地文件管理器里打开海报校样.txt，应该看到版本 B 和 14:30。旧截图里的 14:00 不可用。只在远程窗口里读到答案，还没有验证文件已到手机。</p></details><a class="back" href="#start">回到导读 ↑</a></article>
+<article class="exercise" id="task-2"><div class="kicker">自测　/　练习 02</div><h2>找出出门前漏掉的三项检查</h2><p>根据材料判断，哪些结果已有证据，哪些步骤仍然没有验证。也可以打开自检表，选「连接自己的电脑」，按材料逐条勾选。</p><details class="raw"><summary>查看原始材料 · 出门前记录.txt</summary><pre>家中电脑已接电，两端用同一账号，设备名称核对无误。
+手机在家中 Wi-Fi 下可以打开远程桌面。
+手机断开 Wi-Fi 后还没试过连接。
+手机相册里有校样截图，手机文件列表里没有校样。
+已设客户端安全锁，未检查断开后的系统锁屏。</pre><a download="出门前记录.txt" href="data:text/plain;base64,5a625Lit55S16ISR5bey5o6l55S177yM5Lik56uv55So5ZCM5LiA6LSm5Y+377yM6K6+5aSH5ZCN56ew5qC45a+55peg6K+v44CCCuaJi+acuuWcqOWutuS4rSBXaS1GaSDkuIvlj6/ku6XmiZPlvIDov5znqIvmoYzpnaLjgIIK5omL5py65pat5byAIFdpLUZpIOWQjui/mOayoeivlei/h+i/nuaOpeOAggrmiYvmnLrnm7jlhozph4zmnInmoKHmoLfmiKrlm77vvIzmiYvmnLrmlofku7bliJfooajph4zmsqHmnInmoKHmoLfjgIIK5bey6K6+5a6i5oi356uv5a6J5YWo6ZSB77yM5pyq5qOA5p+l5pat5byA5ZCO55qE57O757uf6ZSB5bGP44CCCg==">保存练习材料</a></details><div class="prompt"><div class="between"><span>实操卡　/　可复制</span><button type="button" class="copy" aria-live="polite">复制内容</button></div><pre><code>已经确认 ______
+还要验证外网连接、文件位置和哪一种锁 ______</code></pre></div><p><a class="calc" href="examples/check.html" target="_blank" rel="noopener">打开出门前自检表 ↗</a>　勾选已实测的项目，查看下一步。</p><details class="answer"><summary>查看参考答案</summary><p>已确认接电、账号与设备名，以及家中网络下的连接。待验证的三项是换用手机移动数据后能否连接、下载的文件断开后能否在手机本地打开、断开远控后电脑系统是否按预期锁屏。客户端安全锁只限制客户端操作。</p></details><a class="back" href="#start">回到导读 ↑</a></article>
+<article class="exercise" id="task-3"><div class="kicker">自测　/　练习 03</div><h2>三种协助请求，该接哪一种</h2><p>先判断哪一项可以继续，哪一项应当停止，再为可以继续的请求写下权限范围和结束条件。无需真实发起远程连接。</p><details class="raw"><summary>查看原始材料 · 协助请求.txt</summary><pre>甲　家人从惯用号码主动来电，请你帮忙把桌面文字调大。
+乙　自称售后的人来电，说不连远程就无法取消扣款，索要短信验证码。
+丙　刚才帮助家人的人希望保存固定验证码，以后随时可以连。</pre><a download="协助请求.txt" href="data:text/plain;base64,55Sy44CA5a625Lq65LuO5oOv55So5Y+356CB5Li75Yqo5p2l55S177yM6K+35L2g5biu5b+Z5oqK5qGM6Z2i5paH5a2X6LCD5aSn44CCCuS5meOAgOiHquensOWUruWQjueahOS6uuadpeeUte+8jOivtOS4jei/nui/nOeoi+WwseaXoOazleWPlua2iOaJo+asvu+8jOe0ouimgeefreS/oemqjOivgeeggeOAggrkuJnjgIDliJrmiY3luK7liqnlrrbkurrnmoTkurrluIzmnJvkv53lrZjlm7rlrprpqozor4HnoIHvvIzku6XlkI7pmo/ml7blj6/ku6Xov57jgIIK">保存练习材料</a></details><div class="prompt"><div class="between"><span>实操卡　/　可复制</span><button type="button" class="copy" aria-live="polite">复制内容</button></div><pre><code>同意处理的事项 ______
+必须拒绝的请求 ______
+结束后由谁核实并收回权限 ______</code></pre></div><details class="answer"><summary>查看参考答案</summary><p>甲可在回拨核实身份、确认本人在场并同意后继续。只调整显示字号，效果由机主确认。乙立即中止，自己从平台官方入口核实。丙不保存固定验证码。机主结束协助，刷新临时验证码，按需关闭允许他人远程协助。</p></details><a class="back" href="#start">回到导读 ↑</a></article>
+<section id="files"><div class="kicker">资源　/　下载与版本</div><h2>离线阅读与练习</h2>
+<div class="downloads"><a href="UU远程使用白皮书.pdf" download>PDF 阅读版</a><a href="UU远程使用白皮书_完整资料包.zip" download>完整资料包 · 含离线网页、PDF、文稿和练习</a><a href="可编辑稿与配图.zip" download>可编辑稿与配图 · 含构建脚本</a><a href="examples/check.html">出门前自检表 ↗</a><a href="https://github.com/Paul090515/uu-remote-whitepaper">在 GitHub 查看项目 ↗</a></div>
+<p>本书为独立编写的中文使用指南，与网易无隶属关系。版本 1.0，资料核对日期 2026-12-26。依据网易 UU 远程帮助中心等公开资料编写。图解为操作示意，样本均为虚构。品牌图标归原权利人所有。</p><a href="#top">回到封面 ↑</a></section>
+<footer>UU远程使用白皮书　·　Paul090515</footer></main></div>
+<script>const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)];
+const menu=$('nav details'),compact=matchMedia('(max-width:870px)'),links=$$('nav a');
+function fitMenu(){menu.open=!compact.matches}
+fitMenu();compact.addEventListener('change',fitMenu);
+$('nav').addEventListener('click',event=>{if(compact.matches&&event.target.closest('a'))menu.open=false});
+$('.search').addEventListener('input',event=>{
+ const key=event.target.value.toLowerCase().trim();
+ for(const a of links)a.hidden=!(a.textContent+$(a.hash).textContent).toLowerCase().includes(key);
+ for(const group of $$('nav .group'))group.hidden=!group.querySelector('a:not([hidden])');
+ $('#empty').hidden=links.some(a=>!a.hidden);
+});
+for(const copy of $$('.copy')){
+ copy.onclick=async()=>{
+  const code=copy.closest('.prompt').querySelector('code');
+  try{await navigator.clipboard.writeText(code.textContent.trim());copy.textContent='已复制'}
+  catch{
+   const range=document.createRange();range.selectNodeContents(code);getSelection().removeAllRanges();getSelection().addRange(range);
+   copy.textContent='已选中，请手动复制';
+  }
+  setTimeout(()=>copy.textContent='复制内容',2600);
+ };
+}
+let current;
+function locate(){
+ const chosen=links.filter(a=>$(a.hash).getBoundingClientRect().top<145).pop();
+ if(current!==chosen){
+  current?.removeAttribute('aria-current');chosen?.setAttribute('aria-current','location');current=chosen;
+  if(chosen&&!compact.matches&&menu.open&&!$('.search').value){
+   const nav=$('nav'),box=chosen.getBoundingClientRect();if(box.bottom>innerHeight-34||box.top<18)nav.scrollTop+=box.top-innerHeight*.45;
+  }
+ }
+ $('#progress').style.width=(100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+'%';
+}
+addEventListener('scroll',locate,{passive:true});locate();
+
+if(location.protocol==='file:')for(const link of $$('a[download]'))if(link.getAttribute('href')?.endsWith('.zip'))link.href='https://paul090515.github.io/uu-remote-whitepaper/' + link.getAttribute('href');</script></body></html>

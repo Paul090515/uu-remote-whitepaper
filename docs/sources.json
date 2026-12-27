@@ -1,0 +1,204 @@
+[
+  {
+    "url": "https://uuyc.163.com/download/",
+    "label": "网易 UU 远程官方下载",
+    "chapters": [
+      "01"
+    ]
+  },
+  {
+    "url": "https://uuyc.163.com/docs/",
+    "label": "UU 远程帮助中心",
+    "chapters": [
+      "01",
+      "06"
+    ]
+  },
+  {
+    "url": "https://uuyc.163.com/docs/control-pc-from-pc.html",
+    "label": "电脑远程控制电脑",
+    "chapters": [
+      "02",
+      "03",
+      "06",
+      "12"
+    ]
+  },
+  {
+    "url": "https://uuyc.163.com/docs/global-access-membership.html",
+    "label": "全球远控的适用范围",
+    "chapters": [
+      "02"
+    ]
+  },
+  {
+    "url": "https://uuyc.163.com/docs/wake-on-lan.html",
+    "label": "如何设置远程开机",
+    "chapters": [
+      "03",
+      "15"
+    ]
+  },
+  {
+    "url": "https://uuyc.163.com/docs/control-mac.html",
+    "label": "如何远程控制 Mac",
+    "chapters": [
+      "04",
+      "18"
+    ]
+  },
+  {
+    "url": "https://uuyc.163.com/docs/mac-keep-awake.html",
+    "label": "设置 Mac 的唤醒方式",
+    "chapters": [
+      "04"
+    ]
+  },
+  {
+    "url": "https://uuyc.163.com/docs/control-pc-from-phone.html",
+    "label": "手机如何远程控制电脑",
+    "chapters": [
+      "05",
+      "07",
+      "10"
+    ]
+  },
+  {
+    "url": "https://uuyc.163.com/help/",
+    "label": "网易 UU 远程使用帮助",
+    "chapters": [
+      "05",
+      "08"
+    ]
+  },
+  {
+    "url": "https://uuyc.163.com/docs/right-click-mode.html",
+    "label": "如何开启鼠标右键模式",
+    "chapters": [
+      "07"
+    ]
+  },
+  {
+    "url": "https://uuyc.163.com/docs/file-transfer.html",
+    "label": "UU远程如何进行文件传输",
+    "chapters": [
+      "08",
+      "09",
+      "10"
+    ]
+  },
+  {
+    "url": "https://uuyc.163.com/features/file/",
+    "label": "文件传输功能",
+    "chapters": [
+      "09"
+    ]
+  },
+  {
+    "url": "https://uuyc.163.com/docs/multi-monitor.html",
+    "label": "如何进行多屏幕控制",
+    "chapters": [
+      "11"
+    ]
+  },
+  {
+    "url": "https://uuyc.163.com/docs/virtual-display.html",
+    "label": "如何创建虚拟屏扩展显示空间",
+    "chapters": [
+      "11"
+    ]
+  },
+  {
+    "url": "https://uuyc.163.com/features/work/",
+    "label": "远程办公场景",
+    "chapters": [
+      "12"
+    ]
+  },
+  {
+    "url": "https://uuyc.163.com/docs/remote-assistance.html",
+    "label": "如何远程协助他人电脑",
+    "chapters": [
+      "13"
+    ]
+  },
+  {
+    "url": "https://uuyc.163.com/features/privacy/",
+    "label": "隐私防护功能",
+    "chapters": [
+      "13",
+      "14"
+    ]
+  },
+  {
+    "url": "https://uuyc.163.com/docs/privacy-screen.html",
+    "label": "如何开启隐私屏",
+    "chapters": [
+      "14"
+    ]
+  },
+  {
+    "url": "https://uuyc.163.com/features/wol/",
+    "label": "UU 远程开机功能介绍",
+    "chapters": [
+      "15"
+    ]
+  },
+  {
+    "url": "https://uuyc.163.com/games/",
+    "label": "UU 远程游戏功能",
+    "chapters": [
+      "16"
+    ]
+  },
+  {
+    "url": "https://uuyc.163.com/docs/gamepad.html",
+    "label": "游戏手柄和映射方案帮助",
+    "chapters": [
+      "16"
+    ]
+  },
+  {
+    "url": "https://uuyc.163.com/docs/wireless-display.html",
+    "label": "如何在电脑上扩展无线副屏",
+    "chapters": [
+      "17"
+    ]
+  },
+  {
+    "url": "https://uuyc.163.com/features/wireless-screen/",
+    "label": "无线副屏功能介绍",
+    "chapters": [
+      "17"
+    ]
+  },
+  {
+    "url": "https://uuyc.163.com/docs/error-codes.html",
+    "label": "错误码解决方法",
+    "chapters": [
+      "18",
+      "19"
+    ]
+  },
+  {
+    "url": "https://uuyc.163.com/docs/send-feedback.html",
+    "label": "如何向 UU 远程反馈问题",
+    "chapters": [
+      "19"
+    ]
+  },
+  {
+    "url": "https://uuyc.163.com/docs/auto-lock.html",
+    "label": "断开远控后自动锁屏",
+    "chapters": [
+      "20"
+    ]
+  },
+  {
+    "url": "https://uuyc.163.com/docs/security-lock.html",
+    "label": "客户端安全锁定",
+    "chapters": [
+      "20"
+    ]
+  }
+]
